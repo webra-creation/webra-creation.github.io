@@ -1,0 +1,26 @@
+:root { --carta:#eef2f0; --inchiostro:#14302b; --blu:#2443c4; --bianco:#fff; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--carta); color:var(--inchiostro); font:1.05rem/1.6 "Bricolage Grotesque", system-ui, sans-serif; }
+header, main, footer { max-width:52rem; margin:auto; padding:2rem 1.25rem; }
+header { padding-top:4rem; }
+h1 { font-size:clamp(3rem, 12vw, 6.5rem); line-height:.95; margin:0 0 1rem; color:var(--blu); }
+header p { max-width:32rem; font-size:1.25rem; }
+h2 { margin:0; }
+.nota { margin-top:0; }
+button { font:inherit; cursor:pointer; padding:.45rem 1rem; border:2px solid var(--inchiostro); background:transparent; color:inherit; border-radius:2rem; }
+button:hover, button[aria-pressed="true"] { background:var(--inchiostro); color:var(--bianco); }
+:focus-visible { outline:3px solid var(--blu); outline-offset:3px; }
+.filtri { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.5rem 0; }
+article { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:center; padding:1.5rem 0; border-top:2px solid var(--inchiostro); }
+article[hidden] { display:none; }
+.anteprima { min-height:11rem; padding:1.25rem; display:flex; flex-direction:column; justify-content:center; gap:.6rem; font-size:1.5rem; }
+.anteprima i { height:.5rem; width:70%; background:currentColor; opacity:.35; }
+.anteprima i:last-child { width:45%; }
+.ristorante { background:#7c1f2d; color:#ffe9c7; }
+.dentista { background:#bfe8f2; color:#0b4a63; }
+.falegname { background:#d9b27c; color:#3b2412; }
+footer a { color:var(--blu); font-size:1.3rem; overflow-wrap:anywhere; }
+dialog { width:min(36rem, 92vw); border:2px solid var(--inchiostro); padding:1.25rem; }
+dialog::backdrop { background:rgb(20 48 43 / .7); }
+#grande .anteprima { min-height:18rem; margin-bottom:1rem; }
+@media (max-width:36rem) { article { grid-template-columns:1fr; } }

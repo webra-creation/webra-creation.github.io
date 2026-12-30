@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mario Rossi, portfolio di progetti web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Mario Rossi</h1>
+    <p>Studio Ingegneria Informatica e costruisco siti chiari, veloci e comodi da usare sul telefono.</p>
+  </header>
+
+  <main>
+    <h2>Progetti dimostrativi</h2>
+    <p class="nota">Attività inventate, create per mostrare cosa so fare.</p>
+
+    <div class="filtri" role="group" aria-label="Filtra i progetti">
+      <button data-filtro="tutti" aria-pressed="true">Tutti</button>
+      <button data-filtro="vetrina" aria-pressed="false">Siti vetrina</button>
+      <button data-filtro="prenotazioni" aria-pressed="false">Prenotazioni</button>
+    </div>
+
+    <article data-tipo="vetrina">
+      <div class="anteprima ristorante" aria-hidden="true"><b>Trattoria del Ponte</b><i></i><i></i></div>
+      <div>
+        <h3>Trattoria del Ponte</h3>
+        <p>Menù, orari e indicazioni in una pagina leggibile al volo.</p>
+        <button class="apri">Guarda l’anteprima</button>
+      </div>
+    </article>
+
+    <article data-tipo="prenotazioni">
+      <div class="anteprima dentista" aria-hidden="true"><b>Studio Sorriso</b><i></i><i></i></div>
+      <div>
+        <h3>Studio Sorriso</h3>
+        <p>Sito per un dentista con richiesta di appuntamento.</p>
+        <button class="apri">Guarda l’anteprima</button>
+      </div>
+    </article>
+
+    <article data-tipo="vetrina">
+      <div class="anteprima falegname" aria-hidden="true"><b>Legno Vivo</b><i></i><i></i></div>
+      <div>
+        <h3>Legno Vivo</h3>
+        <p>Galleria dei lavori di un falegname artigiano.</p>
+        <button class="apri">Guarda l’anteprima</button>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <h2>Contatti</h2>
+    <a href="mailto:tuaemail@esempio.it">tuaemail@esempio.it</a>
+  </footer>
+
+  <dialog aria-labelledby="titolo">
+    <h3 id="titolo"></h3>
+    <div id="grande"></div>
+    <form method="dialog"><button>Chiudi</button></form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
