@@ -20,7 +20,14 @@ article[hidden] { display:none; }
 .dentista { background:#bfe8f2; color:#0b4a63; }
 .falegname { background:#d9b27c; color:#3b2412; }
 footer a { color:var(--blu); font-size:1.3rem; overflow-wrap:anywhere; }
-dialog { width:min(36rem, 92vw); border:2px solid var(--inchiostro); padding:1.25rem; }
-dialog::backdrop { background:rgb(20 48 43 / .7); }
-#grande .anteprima { min-height:18rem; margin-bottom:1rem; }
+.moto { background:#17191c; color:#ff6a13; }
+.risto { background:#7c1f2d; color:#ffe9c7; }
+.gelato { background:#ffd6e0; color:#5b2a4a; }
+dialog[open] { display:grid; grid-template-rows:4rem minmax(0,1fr); justify-items:center; width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:transparent; overflow:hidden; }
+dialog::backdrop { background:rgb(0 0 0 / .85); }
+dialog form { width:95vw; min-height:0; display:flex; justify-content:center; align-items:center; gap:1rem; color:#fff; font-size:.95rem; line-height:1; }
+dialog form button { border:0; padding:.6rem 1.75rem; line-height:1.2; font-size:1.05rem; font-weight:700; background:#fff; color:#000; }
+dialog form button:hover { background:#ddd; color:#000; }
+dialog :focus-visible { outline-color:#fff; outline-offset:0; }
+iframe { width:95vw; height:100%; border:0; background:#fff; }
 @media (max-width:36rem) { article { grid-template-columns:1fr; } }

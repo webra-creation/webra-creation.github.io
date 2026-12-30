@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GASTROS Custom Garage | Officina Moto Custom & Restauro</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Oswald (titoli industrial/vintage) & Inter (testo pulito) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome per icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        garageDark: '#141414',
+                        garageSurface: '#1C1C1C',
+                        garageFooter: '#0E0E0E',
+                        garageAccent: '#D94E3B',
+                        garageAccentHover: '#C03E2C',
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Stili personalizzati e transizioni SPA */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #141414;
+            color: #F3F4F6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-heading {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.04em;
+        }
+        .page-section {
+            display: none;
+            animation: fadeInPage 0.45s ease-out forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeInPage {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .nav-link.active {
+            color: #D94E3B;
+        }
+        .nav-link.active::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: #D94E3B;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-garageAccent selection:text-white">
+
+    <!-- Navbar Fissa -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-[#141414]/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 border-2 border-garageAccent rounded-sm flex items-center justify-center text-garageAccent group-hover:bg-garageAccent group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-motorcycle text-lg"></i>
+                    </div>
+                    <div class="leading-none">
+                        <span class="block font-heading text-2xl sm:text-3xl font-bold text-white tracking-widest uppercase">GASTROS</span>
+                        <span class="block text-[10px] sm:text-xs font-medium text-garageAccent tracking-[0.28em] uppercase mt-0.5">Custom Garage</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-10">
+                    <a href="#home" data-page="home" onclick="navigateTo('home'); return false;" class="nav-link active font-heading text-sm uppercase tracking-widest text-gray-200 hover:text-garageAccent transition-colors py-1">Home</a>
+                    <a href="#cosa-facciamo" data-page="cosa-facciamo" onclick="navigateTo('cosa-facciamo'); return false;" class="nav-link font-heading text-sm uppercase tracking-widest text-gray-200 hover:text-garageAccent transition-colors py-1">Cosa Facciamo</a>
+                    <a href="#contatti" data-page="contatti" onclick="navigateTo('contatti'); return false;" class="nav-link font-heading text-sm uppercase tracking-widest text-gray-200 hover:text-garageAccent transition-colors py-1">Contatti</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Apri menu" class="md:hidden text-gray-200 hover:text-garageAccent p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#111111] border-t border-white/10">
+            <div class="px-4 pt-3 pb-5 space-y-2">
+                <a href="#home" data-page="home" onclick="navigateTo('home'); return false;" class="nav-link active block font-heading text-base uppercase tracking-widest text-gray-200 hover:text-garageAccent py-2 px-3 rounded-md">Home</a>
+                <a href="#cosa-facciamo" data-page="cosa-facciamo" onclick="navigateTo('cosa-facciamo'); return false;" class="nav-link block font-heading text-base uppercase tracking-widest text-gray-200 hover:text-garageAccent py-2 px-3 rounded-md">Cosa Facciamo</a>
+                <a href="#contatti" data-page="contatti" onclick="navigateTo('contatti'); return false;" class="nav-link block font-heading text-base uppercase tracking-widest text-gray-200 hover:text-garageAccent py-2 px-3 rounded-md">Contatti</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="pt-20">
+
+        <!-- ========================================= -->
+        <!-- PAGINA 1: HOME                            -->
+        <!-- ========================================= -->
+        <section id="page-home" class="page-section active">
+
+            <!-- Hero Section (Scura con immagine meccanico moto custom) -->
+            <div class="relative min-h-[85vh] flex items-center bg-garageDark overflow-hidden">
+                <!-- Background Image -->
+                <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1920&q=85" 
+                     alt="Meccanico in officina su moto custom" 
+                     onerror="this.src='https://placehold.co/1920x1080/141414/D94E3B?text=GASTROS+CUSTOM+GARAGE'"
+                     class="absolute inset-0 w-full h-full object-cover object-center opacity-50">
+                <!-- Gradient Overlay scuro simile al riferimento -->
+                <div class="absolute inset-0 bg-gradient-to-r from-[#141414]/60 via-[#141414]/75 to-[#141414]"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-[#141414]/40"></div>
+
+                <!-- Hero Content (Allineato a destra su desktop) -->
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20">
+                    <div class="flex flex-col md:flex-row justify-end">
+                        <div class="max-w-xl text-left">
+                            <span class="inline-block font-heading text-garageAccent text-sm uppercase tracking-[0.25em] mb-3 font-semibold">Parma &bull; Dal 2010</span>
+                            <h1 class="font-heading text-6xl sm:text-7xl lg:text-8xl font-bold text-white uppercase leading-[0.95] tracking-tight mb-6">
+                                CUSTOM<br>BUILDS
+                            </h1>
+                            <p class="text-gray-300 text-base sm:text-lg leading-relaxed mb-8 font-light">
+                                Costruiamo moto uniche su misura, nate dalla passione per la meccanica e il design senza tempo.
+                            </p>
+                            <button onclick="navigateTo('cosa-facciamo')" class="inline-flex items-center gap-3 bg-garageAccent hover:bg-garageAccentHover text-white font-heading uppercase tracking-widest text-sm px-8 py-4 rounded-sm transition-all duration-300 shadow-lg shadow-garageAccent/20 hover:translate-x-1">
+                                Scopri di più <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sezione Chi Siamo (Scura #1C1C1C) -->
+            <div class="bg-garageSurface py-20 lg:py-28 border-t border-white/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                        <!-- Colonna Sinistra: Testo -->
+                        <div>
+                            <p class="font-heading text-garageAccent text-xs sm:text-sm uppercase tracking-[0.25em] font-semibold mb-3">
+                                Chi Siamo
+                            </p>
+                            <h2 class="font-heading text-4xl sm:text-5xl font-bold text-white uppercase leading-[1.08] mb-6">
+                                Oltre 15 anni di esperienza nella <span class="text-garageAccent">scena custom</span>
+                            </h2>
+                            <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-4">
+                                Nella nostra officina di Parma trasformiamo telai, motori e lamiere in opere d'arte da guidare ogni giorno. Ogni progetto nasce dal dialogo con il pilota, combinando tecnica artigianale, componenti di alta gamma e un'estetica senza compromessi.
+                            </p>
+                            <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-8">
+                                Che si tratti di una café racer essenziale, di una scrambler pronta a tutto o del restauro conservativo di una moto d'epoca, lavoriamo con precisione maniacale su ogni singolo bullone.
+                            </p>
+                            <button onclick="navigateTo('contatti')" class="inline-flex items-center gap-2 font-heading text-garageAccent hover:text-white uppercase tracking-widest text-sm font-semibold transition-colors group">
+                                Contattaci <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+
+                        <!-- Colonna Destra: Foto Moto Custom Gialla / Scrambler -->
+                        <div class="relative">
+                            <div class="absolute -inset-3 border border-garageAccent/30 rounded-sm hidden sm:block translate-x-3 translate-y-3 pointer-events-none"></div>
+                            <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1000&q=85" 
+                                 alt="Moto custom scrambler vintage in officina" 
+                                 onerror="this.src='https://placehold.co/800x600/242424/D94E3B?text=SCRAMBLER+CUSTOM'"
+                                 class="relative w-full h-80 sm:h-96 lg:h-[430px] object-cover rounded-sm shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sezione Elenco Servizi (Scura #1C1C1C con bordo sottile) -->
+            <div class="bg-garageSurface pb-20 lg:pb-28 border-b border-white/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 border-t border-white/10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <!-- Colonna Sinistra: Elenco Puntato -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6">
+                            <div class="flex items-center gap-3 text-gray-200 font-medium text-sm sm:text-base">
+                                <i class="fa-solid fa-caret-right text-garageAccent text-lg"></i>
+                                <span>Costruzione Moto Artigianali</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-200 font-medium text-sm sm:text-base">
+                                <i class="fa-solid fa-caret-right text-garageAccent text-lg"></i>
+                                <span>Riparazione e Manutenzione</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-200 font-medium text-sm sm:text-base">
+                                <i class="fa-solid fa-caret-right text-garageAccent text-lg"></i>
+                                <span>Diagnostica Motore</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-200 font-medium text-sm sm:text-base">
+                                <i class="fa-solid fa-caret-right text-garageAccent text-lg"></i>
+                                <span>Ricambi Custom</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-200 font-medium text-sm sm:text-base">
+                                <i class="fa-solid fa-caret-right text-garageAccent text-lg"></i>
+                                <span>Carrozzeria e Upgrade</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-200 font-medium text-sm sm:text-base">
+                                <i class="fa-solid fa-caret-right text-garageAccent text-lg"></i>
+                                <span>Restauro Moto d'Epoca</span>
+                            </div>
+                        </div>
+
+                        <!-- Colonna Destra: Testo + Dettaglio Motore -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 bg-garageDark p-6 rounded-sm border border-white/5">
+                            <div class="flex-1">
+                                <p class="text-white font-heading text-xl uppercase leading-snug mb-3">
+                                    Lavoriamo da zero con telai su misura o mettiamo a punto la tua moto per il massimo piacere di guida.
+                                </p>
+                                <button onclick="navigateTo('cosa-facciamo')" class="inline-flex items-center gap-2 text-garageAccent hover:text-white font-heading text-xs uppercase tracking-widest transition-colors">
+                                    Esplora i servizi <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=500&q=80" 
+                                 alt="Dettaglio motore moto custom" 
+                                 onerror="this.src='https://placehold.co/300x220/141414/D94E3B?text=DETTAGLIO+MOTORE'"
+                                 class="w-full sm:w-44 h-36 object-cover rounded-sm shrink-0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sezione Performance (Bianca #FFFFFF - Grande stacco visivo) -->
+            <div class="bg-white text-gray-900 py-20 lg:py-28">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="mb-12">
+                        <p class="font-heading text-garageAccent text-xs sm:text-sm uppercase tracking-[0.25em] font-semibold mb-2">
+                            Performance
+                        </p>
+                        <h2 class="font-heading text-4xl sm:text-5xl font-bold text-gray-900 uppercase leading-tight">
+                            Migliora la guidabilità generale
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <!-- Sinistra: Immagine moto vintage/classic -->
+                        <div class="lg:col-span-7">
+                            <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1000&q=85" 
+                                 alt="Moto vintage classic da strada" 
+                                 onerror="this.src='https://placehold.co/900x550/F3F4F6/141414?text=MOTO+VINTAGE+CLASSIC'"
+                                 class="w-full h-72 sm:h-96 object-cover rounded-sm shadow-xl">
+                        </div>
+
+                        <!-- Destra: Due blocchi con icone minimaliste -->
+                        <div class="lg:col-span-5 space-y-10">
+                            <!-- Blocco 1 -->
+                            <div class="flex items-start gap-5">
+                                <div class="w-14 h-14 rounded-sm bg-gray-100 border border-gray-200 flex items-center justify-center text-garageAccent shrink-0">
+                                    <i class="fa-solid fa-screwdriver-wrench text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-2xl font-bold uppercase text-gray-900 mb-2">Restauro</h3>
+                                    <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                                        Riportiamo al loro splendore originale moto storiche e classiche degli anni '60, '70 e '80 con ricambi fedeli e finiture artigianali.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Blocco 2 -->
+                            <div class="flex items-start gap-5">
+                                <div class="w-14 h-14 rounded-sm bg-gray-100 border border-gray-200 flex items-center justify-center text-garageAccent shrink-0">
+                                    <i class="fa-solid fa-gauge-high text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-2xl font-bold uppercase text-gray-900 mb-2">Servizi Motore</h3>
+                                    <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                                        Messa a punto carburazione, revisione completa propulsori, mappatura e upgrade ciclistici per una risposta precisa e affidabile.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- PAGINA 2: COSA FACCIAMO                   -->
+        <!-- ========================================= -->
+        <section id="page-cosa-facciamo" class="page-section">
+            <!-- Header Compatto Pagina -->
+            <div class="bg-garageDark py-16 sm:py-20 border-b border-white/10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <p class="font-heading text-garageAccent text-xs sm:text-sm uppercase tracking-[0.25em] font-semibold mb-3">I Nostri Servizi</p>
+                    <h1 class="font-heading text-5xl sm:text-6xl font-bold text-white uppercase tracking-tight mb-4">Cosa Facciamo</h1>
+                    <p class="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                        Dalla progettazione su carta alla messa su strada: scopri tutte le lavorazioni artigianali e meccaniche che realizziamo in officina.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Griglia Card Servizi (6 Servizi) -->
+            <div class="bg-garageSurface py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <div class="bg-garageDark border border-white/10 rounded-sm overflow-hidden hover:border-garageAccent/60 transition-all group">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=700&q=80" alt="Realizzazione Moto Custom" onerror="this.src='https://placehold.co/600x400/141414/D94E3B?text=CUSTOM+BUILDS'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute top-4 left-4 bg-garageAccent text-white font-heading text-xs uppercase tracking-widest px-3 py-1 rounded-sm">01</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-heading text-2xl font-bold text-white uppercase mb-3">Realizzazione Moto Custom</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed">
+                                    Café Racer, Scrambler e Bobber costruiti su misura. Modifichiamo telai, serbatoi e selle per dare vita a esemplari unici al mondo.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-garageDark border border-white/10 rounded-sm overflow-hidden hover:border-garageAccent/60 transition-all group">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=700&q=80" alt="Restauro Completo Moto d'Epoca" onerror="this.src='https://placehold.co/600x400/141414/D94E3B?text=RESTAURO'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute top-4 left-4 bg-garageAccent text-white font-heading text-xs uppercase tracking-widest px-3 py-1 rounded-sm">02</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-heading text-2xl font-bold text-white uppercase mb-3">Restauro Completo Moto d'Epoca</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed">
+                                    Smontaggio integrale, sabbiatura, ripristino ciclistico ed elettrico per riportare alle condizioni originali moto storiche e classiche.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-garageDark border border-white/10 rounded-sm overflow-hidden hover:border-garageAccent/60 transition-all group">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=700&q=80" alt="Preparazione ed Elaborazione Motore" onerror="this.src='https://placehold.co/600x400/141414/D94E3B?text=MOTORE'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute top-4 left-4 bg-garageAccent text-white font-heading text-xs uppercase tracking-widest px-3 py-1 rounded-sm">03</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-heading text-2xl font-bold text-white uppercase mb-3">Preparazione ed Elaborazione Motore</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed">
+                                    Rifacimento motori, revisione teste, scarichi artigianali e tarature personalizzate per incrementare coppia, erogazione e sound.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="bg-garageDark border border-white/10 rounded-sm overflow-hidden hover:border-garageAccent/60 transition-all group">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=700&q=80" alt="Officina, Tagliandi e Diagnostica" onerror="this.src='https://placehold.co/600x400/141414/D94E3B?text=OFFICINA'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute top-4 left-4 bg-garageAccent text-white font-heading text-xs uppercase tracking-widest px-3 py-1 rounded-sm">04</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-heading text-2xl font-bold text-white uppercase mb-3">Officina, Tagliandi e Diagnostica</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed">
+                                    Manutenzione ordinaria e straordinaria su moto modern classic, controlli pre-stagione e diagnostica elettronica multimarca.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 5 -->
+                        <div class="bg-garageDark border border-white/10 rounded-sm overflow-hidden hover:border-garageAccent/60 transition-all group">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=700&q=80" alt="Verniciatura Speciale e Lavorazioni Artigianali" onerror="this.src='https://placehold.co/600x400/141414/D94E3B?text=VERNICIATURA'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute top-4 left-4 bg-garageAccent text-white font-heading text-xs uppercase tracking-widest px-3 py-1 rounded-sm">05</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-heading text-2xl font-bold text-white uppercase mb-3">Verniciatura e Lavorazioni Artigianali</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed">
+                                    Verniciature custom, effetti spazzolati, filettature a mano, saldature TIG e realizzazione di selle in pelle su misura.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 6 -->
+                        <div class="bg-garageDark border border-white/10 rounded-sm overflow-hidden hover:border-garageAccent/60 transition-all group">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80" alt="Componentistica e Ricambi Dedicati" onerror="this.src='https://placehold.co/600x400/141414/D94E3B?text=RICAMBI'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute top-4 left-4 bg-garageAccent text-white font-heading text-xs uppercase tracking-widest px-3 py-1 rounded-sm">06</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-heading text-2xl font-bold text-white uppercase mb-3">Componentistica e Ricambi Dedicati</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed">
+                                    Selezione e montaggio dei migliori accessori aftermarket: sospensioni, impianti frenanti, manubri, fari LED e strumentazioni.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sezione Il Nostro Processo (Bianca #FFFFFF) -->
+            <div class="bg-white text-gray-900 py-20 lg:py-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-14">
+                        <p class="font-heading text-garageAccent text-xs sm:text-sm uppercase tracking-[0.25em] font-semibold mb-2">Come Lavoriamo</p>
+                        <h2 class="font-heading text-4xl sm:text-5xl font-bold uppercase text-gray-900">Il Nostro Processo</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="border-t-4 border-garageAccent pt-5">
+                            <span class="font-heading text-4xl font-bold text-gray-200 block mb-2">01</span>
+                            <h3 class="font-heading text-xl font-bold uppercase text-gray-900 mb-2">Consulenza e Idea</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Ascoltiamo le tue esigenze, il tuo stile di guida e definiamo il budget e la base di partenza.</p>
+                        </div>
+                        <div class="border-t-4 border-garageAccent pt-5">
+                            <span class="font-heading text-4xl font-bold text-gray-200 block mb-2">02</span>
+                            <h3 class="font-heading text-xl font-bold uppercase text-gray-900 mb-2">Progettazione e Bozzetti</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Realizziamo schizzi, selezione colori, materiali e scegliamo i componenti aftermarket dedicati.</p>
+                        </div>
+                        <div class="border-t-4 border-garageAccent pt-5">
+                            <span class="font-heading text-4xl font-bold text-gray-200 block mb-2">03</span>
+                            <h3 class="font-heading text-xl font-bold uppercase text-gray-900 mb-2">Lavorazione in Officina</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Diamo forma alla moto con lavorazioni meccaniche, saldature, verniciatura e assemblaggio finale.</p>
+                        </div>
+                        <div class="border-t-4 border-garageAccent pt-5">
+                            <span class="font-heading text-4xl font-bold text-gray-200 block mb-2">04</span>
+                            <h3 class="font-heading text-xl font-bold uppercase text-gray-900 mb-2">Collaudo e Consegna</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Test su strada e controlli rigorosi per consegnarti un mezzo sicuro, affidabile e pronto a partire.</p>
+                        </div>
+                    </div>
+
+                    <!-- CTA Finale -->
+                    <div class="mt-16 bg-garageDark text-white p-10 sm:p-12 rounded-sm flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div>
+                            <h3 class="font-heading text-3xl uppercase font-bold mb-2">Hai un progetto in mente?</h3>
+                            <p class="text-gray-400 text-sm sm:text-base">Raccontaci la tua idea e prepareremo un preventivo su misura senza impegno.</p>
+                        </div>
+                        <button onclick="navigateTo('contatti')" class="bg-garageAccent hover:bg-garageAccentHover text-white font-heading uppercase tracking-widest text-sm px-8 py-4 rounded-sm transition-colors shrink-0">
+                            Richiedi un preventivo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- PAGINA 3: CONTATTI                        -->
+        <!-- ========================================= -->
+        <section id="page-contatti" class="page-section">
+            <!-- Header Compatto Pagina -->
+            <div class="bg-garageDark py-16 sm:py-20 border-b border-white/10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <p class="font-heading text-garageAccent text-xs sm:text-sm uppercase tracking-[0.25em] font-semibold mb-3">Parma &bull; Italia</p>
+                    <h1 class="font-heading text-5xl sm:text-6xl font-bold text-white uppercase tracking-tight mb-4">Contatti</h1>
+                    <p class="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                        Parlaci del tuo progetto o prenota un appuntamento in officina.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contenuto Due Colonne -->
+            <div class="bg-garageSurface py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                        <!-- Colonna Sinistra: Informazioni + Mappa Stilizzata -->
+                        <div class="lg:col-span-5 space-y-8">
+                            <div>
+                                <h2 class="font-heading text-3xl font-bold text-white uppercase mb-6">Vieni a trovarci</h2>
+                                <div class="space-y-5">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-11 h-11 rounded-sm bg-garageDark border border-white/10 flex items-center justify-center text-garageAccent shrink-0">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-heading text-sm uppercase tracking-widest text-gray-400 mb-1">Indirizzo</h3>
+                                            <p class="text-white text-sm sm:text-base">Via dell'Officina 42, 43121 Parma PR</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-11 h-11 rounded-sm bg-garageDark border border-white/10 flex items-center justify-center text-garageAccent shrink-0">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-heading text-sm uppercase tracking-widest text-gray-400 mb-1">Telefono</h3>
+                                            <a href="#" class="text-white hover:text-garageAccent transition-colors text-sm sm:text-base">+39 0521 123456</a>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-11 h-11 rounded-sm bg-garageDark border border-white/10 flex items-center justify-center text-garageAccent shrink-0">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-heading text-sm uppercase tracking-widest text-gray-400 mb-1">Email</h3>
+                                            <a href="#" class="text-white hover:text-garageAccent transition-colors text-sm sm:text-base">info@gastroscustom.it</a>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-11 h-11 rounded-sm bg-garageDark border border-white/10 flex items-center justify-center text-garageAccent shrink-0">
+                                            <i class="fa-solid fa-clock"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-heading text-sm uppercase tracking-widest text-gray-400 mb-1">Orari di Apertura</h3>
+                                            <p class="text-white text-sm">Lun - Ven: 09:00 - 18:30</p>
+                                            <p class="text-white text-sm">Sabato: 09:00 - 13:00</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Segnaposto Mappa Stilizzata Interattiva -->
+                            <div class="relative h-56 bg-garageDark rounded-sm border border-white/10 overflow-hidden flex items-center justify-center group">
+                                <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, #333 1px, transparent 1px), linear-gradient(to bottom, #333 1px, transparent 1px); background-size: 28px 28px;"></div>
+                                <div class="relative z-10 text-center px-6">
+                                    <div class="w-12 h-12 rounded-full bg-garageAccent/20 border-2 border-garageAccent flex items-center justify-center text-garageAccent mx-auto mb-3 group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-location-dot text-xl"></i>
+                                    </div>
+                                    <p class="font-heading text-lg uppercase text-white tracking-wider">GASTROS Custom Garage</p>
+                                    <p class="text-xs text-gray-400 mt-1">Via dell'Officina 42 &bull; Parma</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Colonna Destra: Form di Contatto -->
+                        <div class="lg:col-span-7">
+                            <div class="bg-garageDark border border-white/10 rounded-sm p-8 sm:p-10">
+                                <h2 class="font-heading text-3xl font-bold text-white uppercase mb-2">Inviaci un messaggio</h2>
+                                <p class="text-gray-400 text-sm mb-8">Compila il modulo qui sotto e ti risponderemo al più presto.</p>
+
+                                <!-- Messaggio di conferma -->
+                                <div id="form-success" class="hidden mb-6 bg-emerald-900/40 border border-emerald-500/50 text-emerald-200 px-5 py-4 rounded-sm flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 text-lg"></i>
+                                    <div>
+                                        <p class="font-semibold text-sm">Messaggio inviato con successo!</p>
+                                        <p class="text-xs text-emerald-300/90 mt-1">Grazie per averci contattato. Il team di GASTROS Custom Garage ti risponderà entro 24 ore lavorative.</p>
+                                    </div>
+                                </div>
+
+                                <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                        <div>
+                                            <label for="nome" class="block font-heading text-xs uppercase tracking-widest text-gray-300 mb-2">Nome Completo *</label>
+                                            <input type="text" id="nome" name="nome" required placeholder="Mario Rossi" class="w-full bg-garageSurface border border-white/15 focus:border-garageAccent text-white px-4 py-3 rounded-sm outline-none transition-colors text-sm">
+                                        </div>
+                                        <div>
+                                            <label for="email" class="block font-heading text-xs uppercase tracking-widest text-gray-300 mb-2">Email *</label>
+                                            <input type="email" id="email" name="email" required placeholder="mario@esempio.it" class="w-full bg-garageSurface border border-white/15 focus:border-garageAccent text-white px-4 py-3 rounded-sm outline-none transition-colors text-sm">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                        <div>
+                                            <label for="telefono" class="block font-heading text-xs uppercase tracking-widest text-gray-300 mb-2">Telefono</label>
+                                            <input type="tel" id="telefono" name="telefono" placeholder="+39 333 1234567" class="w-full bg-garageSurface border border-white/15 focus:border-garageAccent text-white px-4 py-3 rounded-sm outline-none transition-colors text-sm">
+                                        </div>
+                                        <div>
+                                            <label for="tipo" class="block font-heading text-xs uppercase tracking-widest text-gray-300 mb-2">Tipo di Richiesta *</label>
+                                            <select id="tipo" name="tipo" required class="w-full bg-garageSurface border border-white/15 focus:border-garageAccent text-white px-4 py-3 rounded-sm outline-none transition-colors text-sm">
+                                                <option value="Nuova Custom">Nuova Custom</option>
+                                                <option value="Restauro">Restauro</option>
+                                                <option value="Manutenzione">Manutenzione</option>
+                                                <option value="Altro">Altro</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label for="messaggio" class="block font-heading text-xs uppercase tracking-widest text-gray-300 mb-2">Messaggio *</label>
+                                        <textarea id="messaggio" name="messaggio" rows="5" required placeholder="Descrivi la tua moto o il progetto che hai in mente..." class="w-full bg-garageSurface border border-white/15 focus:border-garageAccent text-white px-4 py-3 rounded-sm outline-none transition-colors text-sm resize-y"></textarea>
+                                    </div>
+
+                                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-garageAccent hover:bg-garageAccentHover text-white font-heading uppercase tracking-widest text-sm px-10 py-4 rounded-sm transition-colors shadow-lg">
+                                        Invia Messaggio <i class="fa-solid fa-paper-plane text-xs"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Comune -->
+    <footer class="bg-garageFooter border-t border-white/10 text-gray-400 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <!-- Colonna 1: Logo & Bio -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 border-2 border-garageAccent rounded-sm flex items-center justify-center text-garageAccent">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+                        <div class="leading-none">
+                            <span class="block font-heading text-2xl font-bold text-white tracking-widest uppercase">GASTROS</span>
+                            <span class="block text-[10px] font-medium text-garageAccent tracking-[0.25em] uppercase">Custom Garage</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 leading-relaxed max-w-xs">
+                        Officina specializzata in moto custom, café racer, scrambler e restauro moto d'epoca a Parma.
+                    </p>
+                </div>
+
+                <!-- Colonna 2: Link Rapidi -->
+                <div>
+                    <h4 class="font-heading text-white uppercase tracking-widest text-sm mb-4">Navigazione</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-garageAccent transition-colors">Home</a></li>
+                        <li><a href="#cosa-facciamo" onclick="navigateTo('cosa-facciamo'); return false;" class="hover:text-garageAccent transition-colors">Cosa Facciamo</a></li>
+                        <li><a href="#contatti" onclick="navigateTo('contatti'); return false;" class="hover:text-garageAccent transition-colors">Contatti</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonna 3: Orari Sintetici -->
+                <div>
+                    <h4 class="font-heading text-white uppercase tracking-widest text-sm mb-4">Orari Officina</h4>
+                    <p class="text-sm mb-1">Lun - Ven: <span class="text-gray-300">09:00 - 18:30</span></p>
+                    <p class="text-sm mb-3">Sabato: <span class="text-gray-300">09:00 - 13:00</span></p>
+                    <p class="text-xs text-gray-500">Via dell'Officina 42, 43121 Parma PR</p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Gastros Custom Garage. Tutti i diritti riservati.</p>
+                <div class="flex items-center space-x-5">
+                    <a href="#contatti" onclick="navigateTo('contatti'); return false;" aria-label="Instagram" class="hover:text-garageAccent transition-colors text-base"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#contatti" onclick="navigateTo('contatti'); return false;" aria-label="Facebook" class="hover:text-garageAccent transition-colors text-base"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#contatti" onclick="navigateTo('contatti'); return false;" aria-label="YouTube" class="hover:text-garageAccent transition-colors text-base"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript SPA Navigation & Form Handling -->
+    <script>
+        // Toggle mobile menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Funzione di navigazione SPA
+        function navigateTo(pageId) {
+            // Nascondi tutte le sezioni
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Mostra la sezione richiesta
+            const targetSection = document.getElementById('page-' + pageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Aggiorna stato attivo sui link della navbar
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            // Chiudi menu mobile se aperto
+            mobileMenu.classList.add('hidden');
+
+            // Scroll fluido in cima
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Gestione invio form contatti
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const successBox = document.getElementById('form-success');
+            const form = document.getElementById('contact-form');
+
+            // Mostra messaggio di conferma elegante
+            successBox.classList.remove('hidden');
+            form.reset();
+
+            // Nascondi automaticamente dopo 7 secondi
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 7000);
+        }
+    </script>
+</body>
+</html>

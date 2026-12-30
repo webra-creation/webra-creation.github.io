@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+    <html lang="it" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dott.ssa Elena Valenti | Biologa Nutrizionista</title>
+        <!-- Tailwind CSS -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- Google Fonts: Fraunces (titoli editoriali morbidi) & Plus Jakarta Sans (testi puliti) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <!-- Font Awesome per icone minimaliste -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            panna: '#FCFBFA',
+                            salvia: '#3D6B59',
+                            salviaScuro: '#2E5344',
+                            salviaChiaro: '#EBF2EE',
+                            terracotta: '#C97B63',
+                            terracottaScuro: '#B26750',
+                            antracite: '#222A27',
+                            grigioTesto: '#54615B',
+                        },
+                        fontFamily: {
+                            serif: ['Fraunces', 'Georgia', 'serif'],
+                            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        }
+                    }
+                }
+            }
+        </script>
+        <style>
+            body {
+                background-color: #FCFBFA;
+                color: #222A27;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                overflow-x: hidden;
+            }
+            /* Animazione fluida per l'accordion delle FAQ */
+            .faq-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.35s ease, padding 0.35s ease;
+            }
+            .faq-item.open .faq-content {
+                max-height: 300px;
+            }
+            .faq-item.open .faq-icon {
+                transform: rotate(180deg);
+            }
+            .faq-icon {
+                transition: transform 0.3s ease;
+            }
+            /* Sottolineatura morbida link menu */
+            .nav-item {
+                position: relative;
+            }
+            .nav-item::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 2px;
+                bottom: -4px;
+                left: 0;
+                background-color: #C97B63;
+                transition: width 0.25s ease;
+            }
+            .nav-item:hover::after {
+                width: 100%;
+            }
+        </style>
+    </head>
+    <body class="antialiased selection:bg-salvia selection:text-white">
+
+        <!-- Navbar Fissa -->
+        <header class="fixed top-0 left-0 w-full z-50 bg-panna/90 backdrop-blur-md border-b border-salvia/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <!-- Logo -->
+                    <a href="#home" class="flex items-center gap-3 group">
+                        <div class="w-10 h-10 rounded-full bg-salviaChiaro border border-salvia/20 flex items-center justify-center text-salvia group-hover:bg-salvia group-hover:text-white transition-colors duration-300">
+                            <i class="fa-solid fa-leaf text-base"></i>
+                        </div>
+                        <div class="leading-tight">
+                            <span class="block font-serif text-lg sm:text-xl font-semibold text-antracite">Dott.ssa Elena Valenti</span>
+                            <span class="block text-[10px] sm:text-xs font-medium text-salvia uppercase tracking-[0.18em]">Biologa Nutrizionista</span>
+                        </div>
+                    </a>
+
+                    <!-- Menu Desktop -->
+                    <nav class="hidden lg:flex items-center space-x-8">
+                        <a href="#chi-sono" class="nav-item text-sm font-medium text-grigioTesto hover:text-salvia transition-colors">Chi Sono</a>
+                        <a href="#servizi" class="nav-item text-sm font-medium text-grigioTesto hover:text-salvia transition-colors">Percorsi e Servizi</a>
+                        <a href="#come-funziona" class="nav-item text-sm font-medium text-grigioTesto hover:text-salvia transition-colors">Come Funziona</a>
+                        <a href="#faq" class="nav-item text-sm font-medium text-grigioTesto hover:text-salvia transition-colors">FAQ</a>
+                        <a href="#contatti" class="inline-flex items-center gap-2 bg-salvia hover:bg-salviaScuro text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all shadow-sm hover:shadow">
+                            Prenota una consulenza
+                        </a>
+                    </nav>
+
+                    <!-- Pulsante Hamburger Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Apri menu" class="lg:hidden text-antracite hover:text-salvia p-2 rounded-lg focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dropdown Menu Mobile -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-panna border-t border-salvia/10 shadow-lg">
+                <div class="px-4 pt-3 pb-5 space-y-2">
+                    <a href="#chi-sono" class="mobile-link block text-sm font-medium text-antracite hover:text-salvia hover:bg-salviaChiaro px-4 py-3 rounded-xl transition-colors">Chi Sono</a>
+                    <a href="#servizi" class="mobile-link block text-sm font-medium text-antracite hover:text-salvia hover:bg-salviaChiaro px-4 py-3 rounded-xl transition-colors">Percorsi e Servizi</a>
+                    <a href="#come-funziona" class="mobile-link block text-sm font-medium text-antracite hover:text-salvia hover:bg-salviaChiaro px-4 py-3 rounded-xl transition-colors">Come Funziona</a>
+                    <a href="#faq" class="mobile-link block text-sm font-medium text-antracite hover:text-salvia hover:bg-salviaChiaro px-4 py-3 rounded-xl transition-colors">FAQ</a>
+                    <a href="#contatti" class="mobile-link block text-center bg-salvia hover:bg-salviaScuro text-white text-sm font-semibold px-4 py-3 rounded-full mt-2 transition-colors">Prenota una consulenza</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="pt-20">
+
+            <!-- ========================================= -->
+            <!-- 1. HERO SECTION                           -->
+            <!-- ========================================= -->
+            <section id="home" class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+                <!-- Forma organica decorativa sullo sfondo -->
+                <div class="absolute top-0 right-0 -z-10 w-[55vw] h-[55vw] max-w-[650px] max-h-[650px] bg-salviaChiaro rounded-full blur-3xl opacity-70 translate-x-1/4 -translate-y-1/4 pointer-events-none"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                        <!-- Testo Hero -->
+                        <div class="lg:col-span-6 text-left">
+                            <span class="inline-flex items-center gap-2 bg-salviaChiaro text-salvia text-xs font-semibold uppercase tracking-[0.15em] px-4 py-2 rounded-full mb-6 border border-salvia/15">
+                                <i class="fa-solid fa-seedling"></i> Nutrizione Consapevole &amp; Sostenibile
+                            </span>
+                            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-antracite leading-[1.12] mb-6">
+                                Ritrova il tuo equilibrio a tavola, <span class="italic text-salvia">senza diete restrittive</span>.
+                            </h1>
+                            <p class="text-grigioTesto text-base sm:text-lg leading-relaxed mb-9 max-w-xl">
+                                Costruiamo insieme un percorso alimentare cucito sulle tue abitudini, i tuoi ritmi e il piacere del cibo. Niente rinunce punitive o bilance ossessive, ma scienza, ascolto e serenità.
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                                <a href="#contatti" class="inline-flex items-center justify-center gap-3 bg-terracotta hover:bg-terracottaScuro text-white font-semibold text-sm sm:text-base px-8 py-4 rounded-full transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5">
+                                    Prenota una consulenza <i class="fa-solid fa-arrow-right text-sm"></i>
+                                </a>
+                                <a href="#servizi" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-salviaChiaro text-salvia border border-salvia/25 font-semibold text-sm sm:text-base px-8 py-4 rounded-full transition-colors">
+                                    Scopri i percorsi
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Immagine d'atmosfera -->
+                        <div class="lg:col-span-6 relative">
+                            <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-salvia/10 border-4 border-white">
+                                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85" 
+                                    alt="Cibo sano, fresco e bilanciato in una ciotola" 
+                                    onerror="this.src='https://placehold.co/900x700/EBF2EE/3D6B59?text=Nutrizione+Consapevole'"
+                                    class="w-full h-80 sm:h-[440px] object-cover">
+                            </div>
+                            <!-- Badge flottante rassicurante -->
+                            <div class="absolute -bottom-5 -left-3 sm:left-6 bg-white rounded-2xl p-4 sm:p-5 shadow-xl border border-salvia/10 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                                    <i class="fa-regular fa-heart text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-serif font-bold text-antracite text-base leading-tight">Approccio Gentile</p>
+                                    <p class="text-xs text-grigioTesto mt-0.5">In studio e online in tutta Italia</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 2. CHI SONO                               -->
+            <!-- ========================================= -->
+            <section id="chi-sono" class="py-20 lg:py-28 bg-salviaChiaro/70 border-y border-salvia/10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                        <!-- Testo Biografia -->
+                        <div class="lg:col-span-6">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta block mb-3">Chi Sono</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-antracite leading-tight mb-6">
+                                La scienza della nutrizione unita all'ascolto delle persone
+                            </h2>
+                            <p class="text-grigioTesto text-base leading-relaxed mb-4">
+                                Sono la <strong>Dott.ssa Elena Valenti</strong>, Biologa Nutrizionista. Da oltre otto anni accompagno adulti, sportivi e famiglie a riscoprire un rapporto sereno e naturale con l'alimentazione.
+                            </p>
+                            <p class="text-grigioTesto text-base leading-relaxed mb-8">
+                                Credo fermamente che non esista un piano alimentare uguale per tutti. La mia filosofia si basa su evidenze scientifiche aggiornate, empatia e sostenibilità: un percorso funziona davvero solo quando riesce a integrarsi con leggerezza nella tua vita quotidiana.
+                            </p>
+
+                            <!-- Tre micro card riassuntive su esperienza e metodo -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div class="bg-white rounded-2xl p-5 border border-salvia/10 shadow-sm">
+                                    <span class="block font-serif text-3xl font-bold text-salvia mb-1">8+</span>
+                                    <span class="block text-xs font-semibold text-antracite uppercase tracking-wider">Anni di esperienza</span>
+                                    <span class="block text-xs text-grigioTesto mt-1">In studio e consulenza online</span>
+                                </div>
+                                <div class="bg-white rounded-2xl p-5 border border-salvia/10 shadow-sm">
+                                    <span class="block font-serif text-3xl font-bold text-salvia mb-1">100%</span>
+                                    <span class="block text-xs font-semibold text-antracite uppercase tracking-wider">Su misura</span>
+                                    <span class="block text-xs text-grigioTesto mt-1">Zero schemi prestampati</span>
+                                </div>
+                                <div class="bg-white rounded-2xl p-5 border border-salvia/10 shadow-sm">
+                                    <span class="block font-serif text-3xl font-bold text-salvia mb-1">450+</span>
+                                    <span class="block text-xs font-semibold text-antracite uppercase tracking-wider">Percorsi seguiti</span>
+                                    <span class="block text-xs text-grigioTesto mt-1">Con risultati duraturi</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Filosofia Visiva -->
+                        <div class="lg:col-span-6">
+                            <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-lg border border-salvia/10 space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-salviaChiaro text-salvia flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-microscope"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-serif text-xl font-bold text-antracite mb-1">Basato sulla scienza</h3>
+                                        <p class="text-sm text-grigioTesto leading-relaxed">Formazione continua e linee guida internazionali per offrirti consigli chiari, sicuri e privi di false promesse.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-comments"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-serif text-xl font-bold text-antracite mb-1">Empatia e zero giudizi</h3>
+                                        <p class="text-sm text-grigioTesto leading-relaxed">Uno spazio accogliente in cui parlare liberamente delle tue difficoltà, fame emotiva e obiettivi personali.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-salviaChiaro text-salvia flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-infinity"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-serif text-xl font-bold text-antracite mb-1">Sostenibilità nel tempo</h3>
+                                        <p class="text-sm text-grigioTesto leading-relaxed">Imparerai ad organizzare la spesa, comporre i piatti e gestire cene fuori casa con spontaneità.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 3. PERCORSI E SERVIZI                     -->
+            <!-- ========================================= -->
+            <section id="servizi" class="py-20 lg:py-28 bg-panna">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-16">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta block mb-3">Percorsi e Servizi</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-antracite mb-4">Come possiamo lavorare insieme</h2>
+                        <p class="text-grigioTesto text-base leading-relaxed">
+                            Ogni percorso include un piano nutrizionale flessibile, spunti per la spesa e supporto costante tra una visita e l'altra.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Card 1 -->
+                        <div class="bg-white rounded-3xl p-7 border border-salvia/10 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                            <div class="w-14 h-14 rounded-2xl bg-salviaChiaro text-salvia flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-apple-whole"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-antracite mb-3">Educazione Alimentare</h3>
+                            <p class="text-sm text-grigioTesto leading-relaxed flex-1">
+                                Per ritrovare energia, imparare a comporre pasti bilanciati e costruire abitudini sane senza rinunce drastiche o sensi di colpa.
+                            </p>
+                            <a href="#contatti" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-salvia hover:text-terracotta mt-6 transition-colors">
+                                Richiedi info <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-white rounded-3xl p-7 border border-salvia/10 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                            <div class="w-14 h-14 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-person-running"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-antracite mb-3">Nutrizione Sportiva</h3>
+                            <p class="text-sm text-grigioTesto leading-relaxed flex-1">
+                                Supporto mirato per sportivi amatoriali e agonisti: ottimizzazione dei tempi dei pasti, recupero muscolare e gestione della gara.
+                            </p>
+                            <a href="#contatti" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-salvia hover:text-terracotta mt-6 transition-colors">
+                                Richiedi info <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-white rounded-3xl p-7 border border-salvia/10 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                            <div class="w-14 h-14 rounded-2xl bg-salviaChiaro text-salvia flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-spa"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-antracite mb-3">Benessere Gastrointestinale</h3>
+                            <p class="text-sm text-grigioTesto leading-relaxed flex-1">
+                                Approcci delicati e guidati per gonfiore addominale, colon irritabile, reflusso, intolleranze certificate e cura del microbiota.
+                            </p>
+                            <a href="#contatti" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-salvia hover:text-terracotta mt-6 transition-colors">
+                                Richiedi info <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="bg-white rounded-3xl p-7 border border-salvia/10 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                            <div class="w-14 h-14 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-people-roof"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-antracite mb-3">Piani per Famiglie</h3>
+                            <p class="text-sm text-grigioTesto leading-relaxed flex-1">
+                                Menu settimanali pratici pensati per far mangiare bene grandi e piccini con un'unica cucina, semplificando la routine quotidiana.
+                            </p>
+                            <a href="#contatti" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-salvia hover:text-terracotta mt-6 transition-colors">
+                                Richiedi info <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 4. COME FUNZIONA (TIMELINE)               -->
+            <!-- ========================================= -->
+            <section id="come-funziona" class="py-20 lg:py-28 bg-salvia text-white relative overflow-hidden">
+                <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-white/5 pointer-events-none"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="text-center max-w-2xl mx-auto mb-16">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-salviaChiaro/80 block mb-3">Il Metodo</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold mb-4">Come funziona il percorso</h2>
+                        <p class="text-salviaChiaro/90 text-base font-light">
+                            Tre passaggi semplici e chiari per accompagnarti verso il tuo benessere con serenità.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                        <!-- Linea connettrice su desktop -->
+                        <div class="hidden md:block absolute top-10 left-[18%] right-[18%] h-0.5 bg-white/25 -z-0"></div>
+
+                        <!-- Step 1 -->
+                        <div class="relative bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-8 text-center">
+                            <div class="w-16 h-16 mx-auto rounded-full bg-terracotta text-white font-serif text-2xl font-bold flex items-center justify-center mb-6 shadow-lg border-4 border-salvia">
+                                1
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold mb-3">Primo colloquio</h3>
+                            <p class="text-salviaChiaro/90 text-sm leading-relaxed">
+                                Un incontro conoscitivo approfondito (60 min) dedicato alla tua storia clinica, abitudini, gusti personali e obiettivi concreti.
+                            </p>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="relative bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-8 text-center">
+                            <div class="w-16 h-16 mx-auto rounded-full bg-terracotta text-white font-serif text-2xl font-bold flex items-center justify-center mb-6 shadow-lg border-4 border-salvia">
+                                2
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold mb-3">Piano personalizzato</h3>
+                            <p class="text-salviaChiaro/90 text-sm leading-relaxed">
+                                Entro pochi giorni ricevi un piano flessibile con alternative pratiche, ricette veloci, consigli per la spesa e gestione dei pasti fuori casa.
+                            </p>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-8 text-center">
+                            <div class="w-16 h-16 mx-auto rounded-full bg-terracotta text-white font-serif text-2xl font-bold flex items-center justify-center mb-6 shadow-lg border-4 border-salvia">
+                                3
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold mb-3">Monitoraggio e supporto</h3>
+                            <p class="text-salviaChiaro/90 text-sm leading-relaxed">
+                                Ci incontriamo periodicamente per valutare i progressi, adattare il piano alle nuove stagioni e consolidare le tue nuove abitudini.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 5. DOMANDE FREQUENTI (FAQ ACCORDION)      -->
+            <!-- ========================================= -->
+            <section id="faq" class="py-20 lg:py-28 bg-panna">
+                <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-14">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta block mb-3">Domande Frequenti</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-antracite mb-4">Tutto quello che c'è da sapere</h2>
+                        <p class="text-grigioTesto text-base">Le risposte alle curiosità più comuni prima di iniziare.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- FAQ 1 -->
+                        <div class="faq-item bg-white border border-salvia/15 rounded-2xl overflow-hidden shadow-sm">
+                            <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
+                                <span class="font-serif text-lg font-semibold text-antracite">Le consulenze si svolgono solo in studio o anche online?</span>
+                                <i class="faq-icon fa-solid fa-chevron-down text-salvia shrink-0"></i>
+                            </button>
+                            <div class="faq-content px-6 text-sm text-grigioTesto leading-relaxed">
+                                <div class="pb-5 pt-1 border-t border-salvia/10">
+                                    È possibile scegliere liberamente tra visite in studio (a Bologna, indirizzo fittizio) e consulenze online in videochiamata. La qualità dell'ascolto e del piano personalizzato è esattamente la stessa.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="faq-item bg-white border border-salvia/15 rounded-2xl overflow-hidden shadow-sm">
+                            <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
+                                <span class="font-serif text-lg font-semibold text-antracite">Dovrò pesare tutti gli alimenti ogni giorno?</span>
+                                <i class="faq-icon fa-solid fa-chevron-down text-salvia shrink-0"></i>
+                            </button>
+                            <div class="faq-content px-6 text-sm text-grigioTesto leading-relaxed">
+                                <div class="pb-5 pt-1 border-t border-salvia/10">
+                                    Assolutamente no, a meno che tu non abbia esigenze sportive molto specifiche. L'obiettivo è imparare a riconoscere le porzioni ad occhio, ascoltare i segnali di fame e sazietà e vivere il pasto con naturalezza.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="faq-item bg-white border border-salvia/15 rounded-2xl overflow-hidden shadow-sm">
+                            <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
+                                <span class="font-serif text-lg font-semibold text-antracite">Cosa devo portare al primo colloquio?</span>
+                                <i class="faq-icon fa-solid fa-chevron-down text-salvia shrink-0"></i>
+                            </button>
+                            <div class="faq-content px-6 text-sm text-grigioTesto leading-relaxed">
+                                <div class="pb-5 pt-1 border-t border-salvia/10">
+                                    Se ne sei in possesso, porta con te eventuali analisi del sangue recenti (degli ultimi 6-12 mesi) e referti medici utili. Non serve altro: solo la voglia di raccontarti.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="faq-item bg-white border border-salvia/15 rounded-2xl overflow-hidden shadow-sm">
+                            <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
+                                <span class="font-serif text-lg font-semibold text-antracite">Ogni quanto sono previsti gli incontri di controllo?</span>
+                                <i class="faq-icon fa-solid fa-chevron-down text-salvia shrink-0"></i>
+                            </button>
+                            <div class="faq-content px-6 text-sm text-grigioTesto leading-relaxed">
+                                <div class="pb-5 pt-1 border-t border-salvia/10">
+                                    Generalmente ci rivediamo dopo 4 o 5 settimane, un intervallo ideale per testare con calma le nuove abitudini e apportare eventuali aggiustamenti senza fretta.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 6. CONTATTI E PRENOTAZIONE                -->
+            <!-- ========================================= -->
+            <section id="contatti" class="py-20 lg:py-28 bg-salviaChiaro border-t border-salvia/10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                        <!-- Colonna Sinistra: Recapiti Fittizi -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta block">Contatti</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-antracite leading-tight">Inizia il tuo percorso con un primo passo</h2>
+                            <p class="text-grigioTesto text-sm sm:text-base leading-relaxed">
+                                Scrivimi per prenotare una consulenza o per qualsiasi domanda prima di fissare il primo colloquio.
+                            </p>
+
+                            <div class="space-y-4 pt-4">
+                                <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-salvia/10">
+                                    <div class="w-10 h-10 rounded-full bg-salviaChiaro text-salvia flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold uppercase tracking-wider text-salvia">Studio (fittizio)</p>
+                                        <p class="text-sm text-antracite mt-0.5">Via delle Erbe Aromatiche 14, 40121 Bologna (BO)</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-salvia/10">
+                                    <div class="w-10 h-10 rounded-full bg-salviaChiaro text-salvia flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold uppercase tracking-wider text-salvia">Telefono (fittizio)</p>
+                                        <p class="text-sm text-antracite mt-0.5">+39 051 000 1234</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-salvia/10">
+                                    <div class="w-10 h-10 rounded-full bg-salviaChiaro text-salvia flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold uppercase tracking-wider text-salvia">Email (fittizia)</p>
+                                        <p class="text-sm text-antracite mt-0.5 break-all">ciao@elenavalentinutrizionista.esempio</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-salvia/10">
+                                    <div class="w-10 h-10 rounded-full bg-salviaChiaro text-salvia flex items-center justify-center shrink-0">
+                                        <i class="fa-regular fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold uppercase tracking-wider text-salvia">Orari di ricevimento</p>
+                                        <p class="text-sm text-antracite mt-0.5">Lun - Ven: 09:00 - 19:00<br>Sabato mattina su appuntamento</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Colonna Destra: Form Dimostrativo -->
+                        <div class="lg:col-span-7">
+                            <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-salvia/10">
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-antracite mb-2">Richiedi una consulenza</h3>
+                                <p class="text-sm text-grigioTesto mb-6">Compila i campi sottostanti per simulare l'invio di una richiesta.</p>
+
+                                <!-- Messaggio di conferma locale -->
+                                <div id="contact-success" class="hidden mb-6 bg-salviaChiaro border border-salvia/30 text-antracite px-5 py-4 rounded-2xl flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-salvia text-xl mt-0.5"></i>
+                                    <div class="text-sm">
+                                        <p class="font-bold text-salvia">Richiesta simulata con successo!</p>
+                                        <p id="contact-summary" class="text-grigioTesto text-xs mt-1">Grazie! Nessun dato reale è stato inviato.</p>
+                                    </div>
+                                </div>
+
+                                <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                        <div>
+                                            <label for="nome" class="block text-xs font-bold uppercase tracking-wider text-antracite mb-2">Nome e Cognome *</label>
+                                            <input type="text" id="nome" required placeholder="Es. Marco Ferri" class="w-full bg-panna border border-salvia/25 focus:border-salvia focus:ring-2 focus:ring-salvia/15 rounded-xl px-4 py-3 text-sm outline-none transition-all">
+                                        </div>
+                                        <div>
+                                            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-antracite mb-2">Email *</label>
+                                            <input type="email" id="email" required placeholder="marco@esempio.it" class="w-full bg-panna border border-salvia/25 focus:border-salvia focus:ring-2 focus:ring-salvia/15 rounded-xl px-4 py-3 text-sm outline-none transition-all">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                        <div>
+                                            <label for="modalita" class="block text-xs font-bold uppercase tracking-wider text-antracite mb-2">Modalità preferita</label>
+                                            <select id="modalita" class="w-full bg-panna border border-salvia/25 focus:border-salvia focus:ring-2 focus:ring-salvia/15 rounded-xl px-4 py-3 text-sm outline-none transition-all">
+                                                <option value="In studio (Bologna)">In studio (Bologna)</option>
+                                                <option value="Consulenza Online">Consulenza Online</option>
+                                                <option value="Indifferente">Indifferente</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="percorso" class="block text-xs font-bold uppercase tracking-wider text-antracite mb-2">Percorso di interesse</label>
+                                            <select id="percorso" class="w-full bg-panna border border-salvia/25 focus:border-salvia focus:ring-2 focus:ring-salvia/15 rounded-xl px-4 py-3 text-sm outline-none transition-all">
+                                                <option value="Educazione Alimentare">Educazione Alimentare</option>
+                                                <option value="Nutrizione Sportiva">Nutrizione Sportiva</option>
+                                                <option value="Benessere Gastrointestinale">Benessere Gastrointestinale</option>
+                                                <option value="Piani per Famiglie">Piani per Famiglie</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label for="messaggio" class="block text-xs font-bold uppercase tracking-wider text-antracite mb-2">Messaggio *</label>
+                                        <textarea id="messaggio" rows="4" required placeholder="Raccontami brevemente i tuoi obiettivi o eventuali domande..." class="w-full bg-panna border border-salvia/25 focus:border-salvia focus:ring-2 focus:ring-salvia/15 rounded-xl px-4 py-3 text-sm outline-none resize-y transition-all"></textarea>
+                                    </div>
+
+                                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-terracotta hover:bg-terracottaScuro text-white font-semibold text-sm px-9 py-4 rounded-full transition-all shadow-md hover:shadow-lg">
+                                        Invia richiesta (Demo) <i class="fa-solid fa-paper-plane text-xs"></i>
+                                    </button>
+
+                                    <!-- Nota chiara sotto il pulsante -->
+                                    <p class="text-xs text-grigioTesto flex items-center gap-2 pt-1">
+                                        <i class="fa-solid fa-circle-info text-salvia"></i>
+                                        <span>Nota: questo modulo è solo dimostrativo, funziona in locale nel browser e <strong>non invia dati reali a nessun server</strong>.</span>
+                                    </p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ========================================= -->
+        <!-- 7. FOOTER PULITO                          -->
+        <!-- ========================================= -->
+        <footer class="bg-antracite text-white/85 py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-white/10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-salvia/30 border border-salvia/50 flex items-center justify-center text-salviaChiaro">
+                            <i class="fa-solid fa-leaf text-sm"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif text-lg font-semibold text-white">Dott.ssa Elena Valenti</p>
+                            <p class="text-[11px] uppercase tracking-widest text-salviaChiaro/75">Biologa Nutrizionista</p>
+                        </div>
+                    </div>
+
+                    <nav class="flex flex-wrap items-center justify-center gap-6 text-sm">
+                        <a href="#home" class="hover:text-terracotta transition-colors">Home</a>
+                        <a href="#chi-sono" class="hover:text-terracotta transition-colors">Chi Sono</a>
+                        <a href="#servizi" class="hover:text-terracotta transition-colors">Percorsi</a>
+                        <a href="#come-funziona" class="hover:text-terracotta transition-colors">Come Funziona</a>
+                        <a href="#faq" class="hover:text-terracotta transition-colors">FAQ</a>
+                        <a href="#contatti" class="hover:text-terracotta transition-colors">Contatti</a>
+                    </nav>
+                </div>
+
+                <div class="pt-6 text-center text-xs text-white/60 space-y-1">
+                    <p class="text-salviaChiaro/90 font-medium">Sito dimostrativo — Nome, indirizzo, telefono, email e contenuti sono interamente inventati.</p>
+                    <p>&copy; 2026 Dott.ssa Elena Valenti (Demo).</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- JavaScript per Menu Mobile, FAQ Accordion & Form Locale -->
+        <script>
+            // Gestione menu mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Chiudi il menu mobile quando si clicca un link
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Accordion FAQ interattivo
+            function toggleFaq(button) {
+                const currentItem = button.closest('.faq-item');
+                const isOpen = currentItem.classList.contains('open');
+
+                // Chiudi tutte le altre FAQ aperte
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('open');
+                });
+
+                // Apri quella cliccata se era chiusa
+                if (!isOpen) {
+                    currentItem.classList.add('open');
+                }
+            }
+
+            // Gestione dimostrativa del modulo di contatto (solo locale)
+            function handleContactSubmit(event) {
+                event.preventDefault();
+
+                const nome = document.getElementById('nome').value.trim();
+                const percorso = document.getElementById('percorso').value;
+                const modalita = document.getElementById('modalita').value;
+                const successBox = document.getElementById('contact-success');
+                const summaryText = document.getElementById('contact-summary');
+                const form = document.getElementById('contact-form');
+
+                summaryText.textContent = `Grazie ${nome}! Simulazione inviata per "${percorso}" (${modalita}). Nessun dato è stato trasmesso a server esterni.`;
+                successBox.classList.remove('hidden');
+                form.reset();
+
+                // Nascondi il messaggio dopo 8 secondi
+                setTimeout(() => {
+                    successBox.classList.add('hidden');
+                }, 8000);
+            }
+        </script>
+    </body>
+    </html>

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trattoria della Sfoglia Antica | Cucina Emilianissima dal 1978</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Serif elegante) & Lato (Sans-serif leggibile) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome per icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crema: '#FAF6F0',
+                        cremaScuro: '#F0E9DE',
+                        bordeaux: '#7A1C1C',
+                        bordeauxScuro: '#5C1313',
+                        oroAntico: '#C59B48',
+                        marroneTesto: '#2C221E',
+                        marroneMedio: '#5A4A42',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Stili personalizzati e transizioni SPA */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF6F0;
+            color: #2C221E;
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden;
+        }
+        .page-section {
+            display: none;
+            animation: fadeInPage 0.45s ease-out forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeInPage {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link.active {
+            color: #7A1C1C;
+            font-weight: 700;
+        }
+        .nav-link.active::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: #C59B48;
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+        }
+        /* Decorazione separatore classico */
+        .divider-oro {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .divider-oro::before,
+        .divider-oro::after {
+            content: '';
+            height: 1px;
+            width: 60px;
+            background-color: #C59B48;
+            opacity: 0.65;
+        }
+        /* Transizione filtri menu */
+        .menu-item-card {
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active {
+            background-color: #7A1C1C;
+            color: #FAF6F0;
+            border-color: #7A1C1C;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-bordeaux selection:text-crema">
+
+    <!-- Header / Navbar Fissa -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-crema/95 backdrop-blur-md border-b border-oroAntico/30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full border-2 border-bordeaux flex items-center justify-center text-bordeaux bg-cremaScuro group-hover:bg-bordeaux group-hover:text-crema transition-colors duration-300">
+                        <i class="fa-solid fa-utensils text-lg"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-serif text-xl sm:text-2xl font-bold text-bordeaux tracking-wide">Trattoria della Sfoglia Antica</span>
+                        <span class="block text-[10px] sm:text-xs font-medium text-oroAntico uppercase tracking-[0.22em]">Cucina Emilianissima dal 1978</span>
+                    </div>
+                </a>
+
+                <!-- Navigazione Desktop -->
+                <nav class="hidden md:flex items-center space-x-10">
+                    <a href="#home" data-page="home" onclick="navigateTo('home'); return false;" class="nav-link active text-sm uppercase tracking-widest text-marroneTesto hover:text-bordeaux transition-colors py-1">Home</a>
+                    <a href="#menu" data-page="menu" onclick="navigateTo('menu'); return false;" class="nav-link text-sm uppercase tracking-widest text-marroneTesto hover:text-bordeaux transition-colors py-1">Menu</a>
+                    <a href="#contatti" data-page="contatti" onclick="navigateTo('contatti'); return false;" class="nav-link text-sm uppercase tracking-widest text-marroneTesto hover:text-bordeaux transition-colors py-1">Contatti</a>
+                </nav>
+
+                <!-- Pulsante Hamburger Mobile -->
+                <button id="mobile-menu-btn" aria-label="Apri menu" class="md:hidden text-bordeaux hover:text-bordeauxScuro p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cremaScuro border-t border-oroAntico/30">
+            <div class="px-4 pt-3 pb-5 space-y-2">
+                <a href="#home" data-page="home" onclick="navigateTo('home'); return false;" class="nav-link active block text-sm uppercase tracking-widest text-marroneTesto hover:text-bordeaux py-2.5 px-3 rounded-md">Home</a>
+                <a href="#menu" data-page="menu" onclick="navigateTo('menu'); return false;" class="nav-link block text-sm uppercase tracking-widest text-marroneTesto hover:text-bordeaux py-2.5 px-3 rounded-md">Menu</a>
+                <a href="#contatti" data-page="contatti" onclick="navigateTo('contatti'); return false;" class="nav-link block text-sm uppercase tracking-widest text-marroneTesto hover:text-bordeaux py-2.5 px-3 rounded-md">Contatti</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenuto Principale SPA -->
+    <main class="pt-20">
+
+        <!-- ========================================= -->
+        <!-- PAGINA 1: HOME                            -->
+        <!-- ========================================= -->
+        <section id="page-home" class="page-section active">
+
+            <!-- Hero Section -->
+            <div class="relative min-h-[82vh] flex items-center justify-center bg-marroneTesto overflow-hidden">
+                <!-- Immagine di sfondo pasta fresca / trattoria -->
+                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1920&q=85" 
+                     alt="Pasta fresca fatta a mano in trattoria bolognese" 
+                     onerror="this.src='https://placehold.co/1920x1080/2C221E/C59B48?text=TRATTORIA+DELLA+SFOGLIA+ANTICA'"
+                     class="absolute inset-0 w-full h-full object-cover object-center opacity-50">
+                <!-- Velatura calda -->
+                <div class="absolute inset-0 bg-gradient-to-b from-[#2C221E]/75 via-[#2C221E]/60 to-[#2C221E]/85"></div>
+
+                <!-- Testo Hero -->
+                <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center py-20">
+                    <div class="divider-oro mb-5">
+                        <span class="text-oroAntico text-xs sm:text-sm uppercase tracking-[0.28em] font-semibold">Bologna &bull; Dal 1978</span>
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-crema leading-tight mb-6">
+                        Il sapore autentico della <span class="italic text-oroAntico">sfoglia</span> tirata a mano
+                    </h1>
+                    <p class="text-crema/90 text-base sm:text-xl font-light max-w-2xl mx-auto leading-relaxed mb-10">
+                        Nel cuore di un vicolo immaginario, tra il profumo del ragù che sobbolle lento e il calore di una tavola familiare, custodiamo le ricette di una volta.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="navigateTo('menu')" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-bordeaux hover:bg-bordeauxScuro text-crema uppercase tracking-widest text-xs sm:text-sm font-bold px-9 py-4 rounded-sm border border-oroAntico/50 transition-all shadow-lg hover:-translate-y-0.5">
+                            Scopri il Menu <i class="fa-solid fa-book-open text-oroAntico"></i>
+                        </button>
+                        <button onclick="navigateTo('contatti')" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-transparent hover:bg-crema/10 text-crema uppercase tracking-widest text-xs sm:text-sm font-bold px-9 py-4 rounded-sm border border-crema/60 transition-all">
+                            Prenota un Tavolo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sezione: La Nostra Storia -->
+            <div class="py-20 lg:py-28 bg-crema">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                        <!-- Immagine con cornice oro -->
+                        <div class="relative order-2 lg:order-1">
+                            <div class="absolute -inset-3 border-2 border-oroAntico/40 rounded-sm hidden sm:block -translate-x-2 translate-y-2 pointer-events-none"></div>
+                            <img src="https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&fit=crop&w=1000&q=85" 
+                                 alt="Nonna Mafalda e la sfoglia tirata a mano sul tagliere di legno" 
+                                 onerror="this.src='https://placehold.co/800x600/F0E9DE/7A1C1C?text=LA+NOSTRA+STORIA+1978'"
+                                 class="relative w-full h-80 sm:h-96 lg:h-[460px] object-cover rounded-sm shadow-xl">
+                            <div class="absolute bottom-4 right-4 bg-bordeaux text-crema px-5 py-3 rounded-sm shadow-lg border border-oroAntico/50">
+                                <span class="block font-serif text-2xl font-bold leading-none">1978</span>
+                                <span class="block text-[10px] uppercase tracking-widest text-oroAntico mt-1">Anno di fondazione</span>
+                            </div>
+                        </div>
+
+                        <!-- Testo Storia -->
+                        <div class="order-1 lg:order-2">
+                            <p class="text-oroAntico text-xs uppercase tracking-[0.25em] font-bold mb-3">La Nostra Storia</p>
+                            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-bordeaux leading-tight mb-6">
+                                Un tagliere di legno, un mattarello e una promessa di famiglia
+                            </h2>
+                            <p class="text-marroneMedio text-base leading-relaxed mb-4">
+                                Tutto iniziò nell'autunno del <strong>1978</strong>, quando <strong>Nonna Mafalda</strong> e lo <strong>zio Ettore</strong> aprirono le porte di un piccolo locale in <em>Vicolo dei Mattarelli</em>. Mafalda si svegliava all'alba per stendere la sfoglia gialla e sottile sul grande tagliere in legno di ciliegio, mentre Ettore accendeva il fuoco sotto il tegame di coccio per il ragù della domenica.
+                            </p>
+                            <p class="text-marroneMedio text-base leading-relaxed mb-6">
+                                Oggi la trattoria è guidata dal nipote, che ha ereditato gli stessi gesti pazienti, il quaderno delle ricette scritte a mano e la convinzione che la vera ospitalità bolognese si misuri dal sorriso con cui ci si alza da tavola.
+                            </p>
+                            <div class="flex items-center gap-4 pt-2 border-t border-oroAntico/30">
+                                <i class="fa-solid fa-wheat-awn text-bordeaux text-2xl"></i>
+                                <p class="font-serif italic text-marroneTesto text-sm sm:text-base">
+                                    "Chi mangia in compagnia alla Sfoglia Antica non è mai un cliente, ma un ospite atteso."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sezione: I Nostri Valori / Specialità della Casa -->
+            <div class="py-20 lg:py-24 bg-cremaScuro border-y border-oroAntico/25">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-16">
+                        <p class="text-oroAntico text-xs uppercase tracking-[0.25em] font-bold mb-2">I Nostri Valori</p>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-bordeaux mb-4">Specialità della Casa</h2>
+                        <div class="divider-oro">
+                            <i class="fa-solid fa-star text-oroAntico text-xs"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <div class="bg-crema p-8 rounded-sm border border-oroAntico/30 shadow-sm hover:shadow-md transition-shadow text-center group">
+                            <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-bordeaux/10 border border-bordeaux/30 flex items-center justify-center text-bordeaux group-hover:bg-bordeaux group-hover:text-crema transition-colors">
+                                <i class="fa-solid fa-hands-holding-circle text-2xl"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-bordeaux mb-3">Sfoglia tirata al mattarello</h3>
+                            <p class="text-marroneMedio text-sm leading-relaxed">
+                                Ogni mattina le nostre sfogline preparano tortellini, tagliatelle e lasagne usando esclusivamente farina macinata a pietra e uova fresche da allevamento a terra.
+                            </p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-crema p-8 rounded-sm border border-oroAntico/30 shadow-sm hover:shadow-md transition-shadow text-center group">
+                            <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-bordeaux/10 border border-bordeaux/30 flex items-center justify-center text-bordeaux group-hover:bg-bordeaux group-hover:text-crema transition-colors">
+                                <i class="fa-solid fa-leaf text-2xl"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-bordeaux mb-3">Ingredienti a km zero</h3>
+                            <p class="text-marroneMedio text-sm leading-relaxed">
+                                Salumi stagionati, Parmigiano Reggiano 36 mesi, carni scelte e verdure dell'orto provengono da piccoli produttori immaginari delle colline emiliane.
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-crema p-8 rounded-sm border border-oroAntico/30 shadow-sm hover:shadow-md transition-shadow text-center group">
+                            <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-bordeaux/10 border border-bordeaux/30 flex items-center justify-center text-bordeaux group-hover:bg-bordeaux group-hover:text-crema transition-colors">
+                                <i class="fa-solid fa-wine-glass text-2xl"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-bordeaux mb-3">Cantina dei Colli Bolognesi</h3>
+                            <p class="text-marroneMedio text-sm leading-relaxed">
+                                Una selezione curata di Pignoletto frizzante e fermo, Barbera dei Colli, Sangiovese superiore e Lambrusco scuro per accompagnare ogni portata.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sezione: Citazione Bolognese sull'Ospitalità -->
+            <div class="py-20 lg:py-24 bg-bordeaux text-crema relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#C59B48 1px, transparent 1px); background-size: 24px 24px;"></div>
+                <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                    <i class="fa-solid fa-quote-left text-oroAntico text-3xl sm:text-4xl mb-6 opacity-80"></i>
+                    <blockquote class="font-serif italic text-2xl sm:text-4xl leading-snug mb-6">
+                        "A tàvla an s'invecchia mai: un piàt ad tajadèl, un bîcer ed Pignulèt e la vèta l'è una festa."
+                    </blockquote>
+                    <p class="text-crema/85 text-sm sm:text-base font-light mb-2">
+                        &laquo;A tavola non si invecchia mai: un piatto di tagliatelle, un bicchiere di Pignoletto e la vita è una festa.&raquo;
+                    </p>
+                    <p class="text-oroAntico text-xs uppercase tracking-[0.25em] font-semibold mt-4">
+                        &mdash; Detto di famiglia di Nonna Mafalda
+                    </p>
+                </div>
+            </div>
+
+            <!-- Call to Action Finale -->
+            <div class="py-16 lg:py-20 bg-crema">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-cremaScuro border border-oroAntico/40 rounded-sm p-8 sm:p-12 text-center shadow-sm">
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-bordeaux mb-4">Ti aspettiamo a tavola</h2>
+                        <p class="text-marroneMedio text-base max-w-xl mx-auto mb-8">
+                            Che sia per un pranzo della domenica o una cena tra amici, il nostro tagliere è sempre pronto.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                            <button onclick="navigateTo('menu')" class="w-full sm:w-auto bg-bordeaux hover:bg-bordeauxScuro text-crema uppercase tracking-widest text-xs font-bold px-8 py-4 rounded-sm transition-colors">
+                                Sfoglia il Menu
+                            </button>
+                            <button onclick="navigateTo('contatti')" class="w-full sm:w-auto bg-transparent hover:bg-bordeaux/10 text-bordeaux border border-bordeaux uppercase tracking-widest text-xs font-bold px-8 py-4 rounded-sm transition-colors">
+                                Orari e Prenotazioni
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- PAGINA 2: MENU                            -->
+        <!-- ========================================= -->
+        <section id="page-menu" class="page-section">
+            <!-- Header Pagina Menu -->
+            <div class="bg-bordeaux text-crema py-16 sm:py-20 border-b-4 border-oroAntico">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                    <p class="text-oroAntico text-xs uppercase tracking-[0.28em] font-bold mb-3">La Nostra Cucina</p>
+                    <h1 class="font-serif text-4xl sm:text-6xl font-bold mb-4">Il Menu della Tradizione</h1>
+                    <p class="text-crema/85 text-sm sm:text-base font-light max-w-2xl mx-auto">
+                        Ogni piatto rispetta la stagionalità e le antiche preparazioni bolognesi. Tutta la pasta fresca è tirata a mano ogni mattina.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Filtri Interattivi + Elenco Piatti -->
+            <div class="py-16 lg:py-20 bg-crema">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                    <!-- Pulsanti Filtro -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-14" id="menu-filters">
+                        <button onclick="filterMenu('tutto', this)" class="filter-btn active px-5 py-2.5 text-xs uppercase tracking-widest font-bold border border-oroAntico/60 text-marroneTesto rounded-sm transition-all hover:border-bordeaux">Tutto</button>
+                        <button onclick="filterMenu('antipasti', this)" class="filter-btn px-5 py-2.5 text-xs uppercase tracking-widest font-bold border border-oroAntico/60 text-marroneTesto rounded-sm transition-all hover:border-bordeaux">Antipasti</button>
+                        <button onclick="filterMenu('primi', this)" class="filter-btn px-5 py-2.5 text-xs uppercase tracking-widest font-bold border border-oroAntico/60 text-marroneTesto rounded-sm transition-all hover:border-bordeaux">Primi della Tradizione</button>
+                        <button onclick="filterMenu('secondi', this)" class="filter-btn px-5 py-2.5 text-xs uppercase tracking-widest font-bold border border-oroAntico/60 text-marroneTesto rounded-sm transition-all hover:border-bordeaux">Secondi</button>
+                        <button onclick="filterMenu('dolci', this)" class="filter-btn px-5 py-2.5 text-xs uppercase tracking-widest font-bold border border-oroAntico/60 text-marroneTesto rounded-sm transition-all hover:border-bordeaux">Dolci della Nonna</button>
+                        <button onclick="filterMenu('vini', this)" class="filter-btn px-5 py-2.5 text-xs uppercase tracking-widest font-bold border border-oroAntico/60 text-marroneTesto rounded-sm transition-all hover:border-bordeaux">Vini</button>
+                    </div>
+
+                    <!-- Griglia Piatti -->
+                    <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+
+                        <!-- ANTIPASTI -->
+                        <div class="menu-item-card border-b border-oroAntico/35 pb-5" data-category="antipasti">
+                            <div class="flex justify-between items-baseline gap-4 mb-1.5">
+                                <h3 class="font-serif text-xl font-bold text-bordeaux">Tagliere emiliano con crescentine fritte</h3>
+                                <span class="font-serif text-lg font-bold text-marroneTesto shrink-0">€ 16,00</span>
+                            </div>
+                            <p class="text-marroneMedio text-sm leading-relaxed">Mortadella artigianale, prosciutto crudo stagionato 24 mesi, salame nostrano, squacquerone e crescentine calde dorate.</p>
+                            <span class="inline-block mt-2 text-[10px] uppercase tracking-widest text-oroAntico font-bold">Antipasti</span>
+                        </div>
+
+                        <div class="menu-item-card border-b border-oroAntico/35 pb-5" data-category="antipasti">
+                            <div class="flex justify-between items-baseline gap-4 mb-1.5">
+                                <h3 class="font-serif text-xl font-bold text-bordeaux">Polentina morbida con funghi porcini</h3>
+                                <span class="font-serif text-lg font-bold text-marroneTesto shrink-0">€ 12,00</span>
+                            </div>
+                            <p class="text-marroneMedio text-sm leading-relaxed">Polenta di mais antichi servita su tagliere caldo con porcini dell'Appennino trifolati al timo e scaglie di Parmigiano.</p>
+                            <span class="inline-block mt-2 text-[10px] uppercase tracking-widest text-oroAntico font-bold">Antipasti</span>
+                        </div>
+
+                        <!-- PRIMI -->
+                        <div class="menu-item-card border-b border-oroAntico/35 pb-5" data-category="primi">
+                            <div class="flex justify-between items-baseline gap-4 mb-1.5">
+                                <h3 class="font-serif text-xl font-bold text-bordeaux">Tortellini in brodo di cappone</h3>
+                                <span class="font-serif text-lg font-bold text-marroneTesto shrink-0">€ 15,00</span>
+                            </div>
+                            <p class="text-marroneMedio text-sm leading-relaxed">Chiusi a mano uno ad uno secondo la ricetta di Nonna Mafalda, tuffati nel nostro brodo ristretto di cappone ruspante.</p>
+                            <span class="inline-block mt-2 text-[10px] uppercase tracking-widest text-oroAntico font-bold">Primi della Tradizione</span>
+                        </div>
+
+                        <div class="menu-item-card border-b border-oroAntico/35 pb-5" data-category="primi">
+                            <div class="flex justify-between items-baseline gap-4 mb-1.5">
+                                <h3 class="font-serif text-xl font-bold text-bordeaux">Tagliatelle al ragù alla bolognese</h3>
+                                <span class="font-serif text-lg font-bold text-marroneTesto shrink-0">€ 14,00</span>
+                            </div>
+                            <p class="text-marroneMedio text-sm leading-relaxed">Sfoglia ruvida all'uovo tagliata al coltello, condita con il ragù tradizionale cotto a fuoco dolcissimo per cinque ore.</p>
+                            <span class="inline-block mt-2 text-[10px] uppercase tracking-widest text-oroAntico font-bold">Primi della Tradizione</span>
+                        </div>
+
+                        <div class="menu-item-card border-b border-oroAntico/35 pb-5" data-category="primi">
+                            <div class="flex justify-between items-baseline gap-4 mb-1.5">
+                                <h3 class="font-serif text-xl font-bold text-bordeaux">Lasagne verdi al forno</h3>
+                                <span class="font-serif text-lg font-bold text-marroneTesto shrink-0">€ 15,00</span>
+                            </div>
+                            <p class="text-marroneMedio text-sm leading-relaxed">Sette strati di sfoglia agli spinaci, ragù classico, besciamella vellutata e crosticina croccante di Parmigiano Reggiano.</p>
+                            <span class="inline-block mt-2 text-[10px] uppercase tracking-widest text-oroAntico font-bold">Primi della Tradizione</span>
+                        </div>
+
+                        <div class="menu-item-card border-b border-oroAntico/35 pb-5" data-category="primi">
+                            <div class="flex justify-between items-baseline gap-4 mb-1.5">
+                                <h3 class="font-serif text-xl font-bold text-bordeaux">Gramigna alla salsiccia</h3>
+                                <span class="font-serif text-lg font-bold text-marroneTesto shrink-0">€ 13,50</span>
+                            </div>
+                            <p class="text-marroneMedio text-sm leading-relaxed">Pasta fresca trafilata al bronzo con ragù bianco di salsiccia locale sfumata al Pignoletto e un pizzico di noce moscata.</p>
+                            <span class="inline-block mt-2 text-[10px] uppercase tracking-widest text-oroAntico font-bold">Primi della Tradizione</span>
+                        </div>
+
+                        <!-- SECONDI -->
+                        <div class="menu-item-card border-b border-oroAntico/35 pb-5" data-category="secondi">
+                            <div class="flex justify-between items-baseline gap-4 mb-1.5">
+                                <h3 class="font-serif text-xl font-bold text-bordeaux">Cotoletta alla bolognese</h3>
+                                <span class="font-serif text-lg font-bold text-marroneTesto shrink-0">€ 20,00</span>
+                            </div>
+                            <p class="text-marroneMedio text-sm leading-relaxed">Fettina di lonza di vitello impanata e fritta nel burro chiarificato, ricoperta con prosciutto crudo e Parmigiano fuso nel brodo.</p>
+                            <span class="inline-block mt-2 text-[10px] uppercase tracking-widest text-oroAntico font-bold">Secondi</span>
+                        </div>
+
+                        <div class="menu-item-card border-b border-oroAntico/35 pb-5" data-category="secondi">
+                            <div class="flex justify-between items-baseline gap-4 mb-1.5">
+                                <h3 class="font-serif text-xl font-bold text-bordeaux">Bollito misto</h3>
+                                <span class="font-serif text-lg font-bold text-marroneTesto shrink-0">€ 22,00</span>
+                            </div>
+                            <p class="text-marroneMedio text-sm leading-relaxed">Cappello del prete, lingua, gallina e cotechino serviti fumanti con salsa verde della casa, mostarda e purè di patate.</p>
+                            <span class="inline-block mt-2 text-[10px] uppercase tracking-widest text-oroAntico font-bold">Secondi</span>
+                        </div>
+
+                        <!-- DOLCI -->
+                        <div class="menu-item-card border-b border-oroAntico/35 pb-5" data-category="dolci">
+                            <div class="flex justify-between items-baseline gap-4 mb-1.5">
+                                <h3 class="font-serif text-xl font-bold text-bordeaux">Zuppa inglese</h3>
+                                <span class="font-serif text-lg font-bold text-marroneTesto shrink-0">€ 7,00</span>
+                            </div>
+                            <p class="text-marroneMedio text-sm leading-relaxed">Pan di Spagna imbevuto nell'Alchermes artigianale, strati di crema pasticcera gialla e crema al cacao amaro.</p>
+                            <span class="inline-block mt-2 text-[10px] uppercase tracking-widest text-oroAntico font-bold">Dolci della Nonna</span>
+                        </div>
+
+                        <div class="menu-item-card border-b border-oroAntico/35 pb-5" data-category="dolci">
+                            <div class="flex justify-between items-baseline gap-4 mb-1.5">
+                                <h3 class="font-serif text-xl font-bold text-bordeaux">Torta di riso</h3>
+                                <span class="font-serif text-lg font-bold text-marroneTesto shrink-0">€ 6,50</span>
+                            </div>
+                            <p class="text-marroneMedio text-sm leading-relaxed">Dolce della tradizione bolognese preparato con latte fresco, riso, scorza di limone, mandorle e un profumo di liquore amaro.</p>
+                            <span class="inline-block mt-2 text-[10px] uppercase tracking-widest text-oroAntico font-bold">Dolci della Nonna</span>
+                        </div>
+
+                        <div class="menu-item-card border-b border-oroAntico/35 pb-5" data-category="dolci">
+                            <div class="flex justify-between items-baseline gap-4 mb-1.5">
+                                <h3 class="font-serif text-xl font-bold text-bordeaux">Mascarpone della casa</h3>
+                                <span class="font-serif text-lg font-bold text-marroneTesto shrink-0">€ 6,50</span>
+                            </div>
+                            <p class="text-marroneMedio text-sm leading-relaxed">Crema soffice al mascarpone fresco montata al momento e servita con scaglie di cioccolato fondente e biscotti secchi.</p>
+                            <span class="inline-block mt-2 text-[10px] uppercase tracking-widest text-oroAntico font-bold">Dolci della Nonna</span>
+                        </div>
+
+                        <!-- VINI -->
+                        <div class="menu-item-card border-b border-oroAntico/35 pb-5" data-category="vini">
+                            <div class="flex justify-between items-baseline gap-4 mb-1.5">
+                                <h3 class="font-serif text-xl font-bold text-bordeaux">Pignoletto dei Colli Bolognesi DOCG</h3>
+                                <span class="font-serif text-lg font-bold text-marroneTesto shrink-0">€ 18,00 / bott.</span>
+                            </div>
+                            <p class="text-marroneMedio text-sm leading-relaxed">Vino bianco frizzante dal profumo floreale e fresco, ideale per accompagnare crescentine e primi della tradizione. (Calice € 5,00)</p>
+                            <span class="inline-block mt-2 text-[10px] uppercase tracking-widest text-oroAntico font-bold">Vini</span>
+                        </div>
+
+                        <div class="menu-item-card border-b border-oroAntico/35 pb-5" data-category="vini">
+                            <div class="flex justify-between items-baseline gap-4 mb-1.5">
+                                <h3 class="font-serif text-xl font-bold text-bordeaux">Barbera dei Colli Superiore DOC</h3>
+                                <span class="font-serif text-lg font-bold text-marroneTesto shrink-0">€ 22,00 / bott.</span>
+                            </div>
+                            <p class="text-marroneMedio text-sm leading-relaxed">Rosso fermo strutturato, con note di frutti di bosco e spezie dolci. Perfetto con ragù, cotoletta e bollito. (Calice € 6,00)</p>
+                            <span class="inline-block mt-2 text-[10px] uppercase tracking-widest text-oroAntico font-bold">Vini</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Nota Allergeni & Pasta Fresca -->
+                    <div class="mt-14 bg-cremaScuro border-l-4 border-bordeaux p-6 rounded-r-sm">
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-circle-info text-bordeaux text-xl mt-0.5"></i>
+                            <div class="text-sm text-marroneMedio leading-relaxed">
+                                <p class="font-bold text-marroneTesto mb-1">Informazioni sulla cucina e allergeni</p>
+                                <p>La nostra pasta fresca viene preparata ogni mattina in laboratorio con uova, farina di grano tenero e semola. Per esigenze legate a intolleranze o allergie alimentari (glutine, lattosio, frutta a guscio), chiedete sempre al nostro personale di sala prima di ordinare. Coperto € 2,50 a persona.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- PAGINA 3: CONTATTI                        -->
+        <!-- ========================================= -->
+        <section id="page-contatti" class="page-section">
+            <!-- Header Pagina Contatti -->
+            <div class="bg-bordeaux text-crema py-16 sm:py-20 border-b-4 border-oroAntico">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                    <p class="text-oroAntico text-xs uppercase tracking-[0.28em] font-bold mb-3">Dove Trovarci</p>
+                    <h1 class="font-serif text-4xl sm:text-6xl font-bold mb-4">Contatti e Prenotazioni</h1>
+                    <p class="text-crema/85 text-sm sm:text-base font-light max-w-2xl mx-auto">
+                        Richiedi un tavolo o scrivici per informazioni su pranzi di famiglia e cene di gruppo.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contenuto Due Colonne -->
+            <div class="py-16 lg:py-20 bg-crema">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+                        <!-- Colonna Sinistra: Info + Mappa Stilizzata -->
+                        <div class="lg:col-span-5 space-y-8">
+                            <div class="bg-cremaScuro border border-oroAntico/35 rounded-sm p-8">
+                                <h2 class="font-serif text-2xl font-bold text-bordeaux mb-6">Le Nostre Coordinate</h2>
+                                <div class="space-y-5">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-10 h-10 rounded-full bg-bordeaux/10 text-bordeaux flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xs uppercase tracking-widest text-oroAntico font-bold mb-0.5">Indirizzo (fittizio)</h3>
+                                            <p class="text-marroneTesto text-sm sm:text-base">Vicolo dei Mattarelli 18/B<br>40125 Bologna (BO)</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-10 h-10 rounded-full bg-bordeaux/10 text-bordeaux flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xs uppercase tracking-widest text-oroAntico font-bold mb-0.5">Telefono (fittizio)</h3>
+                                            <p class="text-marroneTesto text-sm sm:text-base">+39 051 000 0000</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-10 h-10 rounded-full bg-bordeaux/10 text-bordeaux flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xs uppercase tracking-widest text-oroAntico font-bold mb-0.5">Email (fittizia)</h3>
+                                            <p class="text-marroneTesto text-sm sm:text-base break-all">info@trattoriadellasfogliaantica.esempio</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-10 h-10 rounded-full bg-bordeaux/10 text-bordeaux flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-clock"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xs uppercase tracking-widest text-oroAntico font-bold mb-0.5">Orari di Apertura</h3>
+                                            <p class="text-marroneTesto text-sm">Martedì - Domenica:<br>12:30 - 15:00 &nbsp;|&nbsp; 19:30 - 23:00</p>
+                                            <p class="text-bordeaux text-xs font-bold mt-1 uppercase tracking-wider">Lunedì chiuso</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mappa Stilizzata / Segnaposto di Fantasia -->
+                            <div class="relative h-56 bg-cremaScuro rounded-sm border-2 border-dashed border-oroAntico/60 overflow-hidden flex items-center justify-center p-6 text-center">
+                                <div class="absolute inset-0 opacity-15" style="background-image: linear-gradient(to right, #7A1C1C 1px, transparent 1px), linear-gradient(to bottom, #7A1C1C 1px, transparent 1px); background-size: 26px 26px;"></div>
+                                <div class="relative z-10">
+                                    <div class="w-12 h-12 rounded-full bg-bordeaux text-crema flex items-center justify-center mx-auto mb-3 shadow-md">
+                                        <i class="fa-solid fa-map-pin text-xl"></i>
+                                    </div>
+                                    <p class="font-serif text-lg font-bold text-bordeaux">Vicolo dei Mattarelli 18/B, Bologna</p>
+                                    <span class="inline-block mt-2 bg-oroAntico/20 text-marroneTesto text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-sm border border-oroAntico/40">
+                                        Indirizzo interamente di fantasia (mappa dimostrativa)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Colonna Destra: Form Prenotazione / Contatto -->
+                        <div class="lg:col-span-7">
+                            <div class="bg-white border border-oroAntico/35 rounded-sm p-8 sm:p-10 shadow-sm">
+                                <h2 class="font-serif text-3xl font-bold text-bordeaux mb-2">Richiesta Prenotazione Tavolo</h2>
+                                <p class="text-marroneMedio text-sm mb-6">Compila i campi sottostanti per simulare una prenotazione o inviare una richiesta.</p>
+
+                                <!-- Avviso discreto modalità demo -->
+                                <div class="mb-6 bg-cremaScuro border border-oroAntico/50 text-marroneMedio text-xs px-4 py-3 rounded-sm flex items-center gap-3">
+                                    <i class="fa-solid fa-flask text-oroAntico text-base shrink-0"></i>
+                                    <span><strong>Avviso dimostrativo:</strong> questo modulo funziona esclusivamente in locale nel tuo browser e non invia dati reali a nessun server o indirizzo email.</span>
+                                </div>
+
+                                <!-- Messaggio di conferma invio locale -->
+                                <div id="booking-success" class="hidden mb-6 bg-emerald-50 border border-emerald-300 text-emerald-900 px-5 py-4 rounded-sm flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5"></i>
+                                    <div class="text-sm">
+                                        <p class="font-bold">Richiesta registrata in modalità dimostrativa!</p>
+                                        <p class="text-emerald-800 mt-1 text-xs" id="booking-summary-text">Grazie! Nessun dato è stato inviato realmente.</p>
+                                    </div>
+                                </div>
+
+                                <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                        <div>
+                                            <label for="nome" class="block text-xs uppercase tracking-widest text-marroneTesto font-bold mb-2">Nome e Cognome *</label>
+                                            <input type="text" id="nome" required placeholder="Es. Giulia Bianchi" class="w-full bg-crema border border-oroAntico/45 focus:border-bordeaux focus:ring-1 focus:ring-bordeaux text-marroneTesto px-4 py-3 rounded-sm outline-none text-sm transition-colors">
+                                        </div>
+                                        <div>
+                                            <label for="email" class="block text-xs uppercase tracking-widest text-marroneTesto font-bold mb-2">Email *</label>
+                                            <input type="email" id="email" required placeholder="giulia@esempio.it" class="w-full bg-crema border border-oroAntico/45 focus:border-bordeaux focus:ring-1 focus:ring-bordeaux text-marroneTesto px-4 py-3 rounded-sm outline-none text-sm transition-colors">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                        <div>
+                                            <label for="persone" class="block text-xs uppercase tracking-widest text-marroneTesto font-bold mb-2">Numero Persone *</label>
+                                            <select id="persone" required class="w-full bg-crema border border-oroAntico/45 focus:border-bordeaux focus:ring-1 focus:ring-bordeaux text-marroneTesto px-4 py-3 rounded-sm outline-none text-sm transition-colors">
+                                                <option value="2 persone">2 persone</option>
+                                                <option value="3 persone">3 persone</option>
+                                                <option value="4 persone">4 persone</option>
+                                                <option value="5-6 persone">5 - 6 persone</option>
+                                                <option value="Più di 6 persone">Più di 6 persone</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="data" class="block text-xs uppercase tracking-widest text-marroneTesto font-bold mb-2">Data Desiderata *</label>
+                                            <input type="date" id="data" required class="w-full bg-crema border border-oroAntico/45 focus:border-bordeaux focus:ring-1 focus:ring-bordeaux text-marroneTesto px-4 py-3 rounded-sm outline-none text-sm transition-colors">
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label for="messaggio" class="block text-xs uppercase tracking-widest text-marroneTesto font-bold mb-2">Messaggio / Note</label>
+                                        <textarea id="messaggio" rows="4" placeholder="Eventuali allergie, orario preferito o richieste particolari..." class="w-full bg-crema border border-oroAntico/45 focus:border-bordeaux focus:ring-1 focus:ring-bordeaux text-marroneTesto px-4 py-3 rounded-sm outline-none text-sm resize-y transition-colors"></textarea>
+                                    </div>
+
+                                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-bordeaux hover:bg-bordeauxScuro text-crema uppercase tracking-widest text-xs font-bold px-10 py-4 rounded-sm transition-colors shadow-md">
+                                        Invia Richiesta (Demo) <i class="fa-solid fa-paper-plane text-oroAntico"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Elegante -->
+    <footer class="bg-marroneTesto text-crema/85 border-t-4 border-oroAntico py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-crema/15">
+                <!-- Colonna 1 -->
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-crema mb-1">Trattoria della Sfoglia Antica</h3>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-oroAntico mb-4">Cucina Emilianissima dal 1978</p>
+                    <p class="text-sm text-crema/70 leading-relaxed max-w-xs">
+                        Una storia di famiglia, mattarelli e tradizioni bolognesi, ricreata in questo sito vetrina completamente fittizio.
+                    </p>
+                </div>
+
+                <!-- Colonna 2 -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-oroAntico mb-4">Indirizzo e Orari</h4>
+                    <p class="text-sm mb-1.5">Vicolo dei Mattarelli 18/B, 40125 Bologna (BO)</p>
+                    <p class="text-sm mb-1.5">Tel: +39 051 000 0000</p>
+                    <p class="text-sm text-crema/70">Mar - Dom: 12:30 - 15:00 | 19:30 - 23:00<br>Lunedì chiuso</p>
+                </div>
+
+                <!-- Colonna 3 -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-oroAntico mb-4">Esplora</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-oroAntico transition-colors">Home</a></li>
+                        <li><a href="#menu" onclick="navigateTo('menu'); return false;" class="hover:text-oroAntico transition-colors">Menu della Tradizione</a></li>
+                        <li><a href="#contatti" onclick="navigateTo('contatti'); return false;" class="hover:text-oroAntico transition-colors">Contatti e Prenotazioni</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-crema/60 space-y-1">
+                <p class="font-semibold text-oroAntico">Sito vetrina dimostrativo - Nome, indirizzo e contatti interamente di fantasia</p>
+                <p>&copy; 2026 Trattoria della Sfoglia Antica (Demo).</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript SPA Navigation, Filtri Menu & Form Demo -->
+    <script>
+        // Toggle menu mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Navigazione SPA tra Home, Menu e Contatti
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            const targetSection = document.getElementById('page-' + pageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            // Chiudi menu mobile dopo il click
+            mobileMenu.classList.add('hidden');
+
+            // Torna dolcemente in cima
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Filtri interattivi per la pagina Menu
+        function filterMenu(category, buttonElement) {
+            // Aggiorna stile pulsante attivo
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            buttonElement.classList.add('active');
+
+            // Mostra o nascondi i piatti in base alla categoria
+            document.querySelectorAll('.menu-item-card').forEach(card => {
+                const itemCat = card.getAttribute('data-category');
+                if (category === 'tutto' || itemCat === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Gestione dimostrativa del modulo di prenotazione (solo locale)
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nome').value.trim();
+            const persone = document.getElementById('persone').value;
+            const data = document.getElementById('data').value;
+            const successBox = document.getElementById('booking-success');
+            const summaryText = document.getElementById('booking-summary-text');
+            const form = document.getElementById('booking-form');
+
+            summaryText.textContent = `Simulazione completata per ${nome} (${persone}, data: ${data}). Nessun dato è stato inviato a server esterni.`;
+            successBox.classList.remove('hidden');
+            form.reset();
+
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 8000);
+        }
+    </script>
+</body>
+</html>

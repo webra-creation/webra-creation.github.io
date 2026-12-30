@@ -21,34 +21,24 @@
     <div class="filtri" role="group" aria-label="Filtra i progetti">
       <button data-filtro="tutti" aria-pressed="true">Tutti</button>
       <button data-filtro="vetrina" aria-pressed="false">Siti vetrina</button>
-      <button data-filtro="prenotazioni" aria-pressed="false">Prenotazioni</button>
+      <button data-filtro="landing" aria-pressed="false">Landing page</button>
     </div>
 
     <article data-tipo="vetrina">
-      <div class="anteprima ristorante" aria-hidden="true"><b>Trattoria del Ponte</b><i></i><i></i></div>
-      <div>
-        <h3>Trattoria del Ponte</h3>
-        <p>Menù, orari e indicazioni in una pagina leggibile al volo.</p>
-        <button class="apri">Guarda l’anteprima</button>
-      </div>
+      <div class="anteprima moto" aria-hidden="true"><b>Officina Traverso</b><i></i><i></i></div>
+      <div><h3>Officina Traverso</h3><p>Sito vetrina per un’officina di motard e cross.</p><button class="apri" data-sito="meccanico.html">Guarda il sito</button></div>
     </article>
-
-    <article data-tipo="prenotazioni">
-      <div class="anteprima dentista" aria-hidden="true"><b>Studio Sorriso</b><i></i><i></i></div>
-      <div>
-        <h3>Studio Sorriso</h3>
-        <p>Sito per un dentista con richiesta di appuntamento.</p>
-        <button class="apri">Guarda l’anteprima</button>
-      </div>
-    </article>
-
     <article data-tipo="vetrina">
-      <div class="anteprima falegname" aria-hidden="true"><b>Legno Vivo</b><i></i><i></i></div>
-      <div>
-        <h3>Legno Vivo</h3>
-        <p>Galleria dei lavori di un falegname artigiano.</p>
-        <button class="apri">Guarda l’anteprima</button>
-      </div>
+      <div class="anteprima risto" aria-hidden="true"><b>Trattoria del Ponte</b><i></i><i></i></div>
+      <div><h3>Trattoria del Ponte</h3><p>Sito vetrina con storia, menù e contatti.</p><button class="apri" data-sito="ristorante.html">Guarda il sito</button></div>
+    </article>
+    <article data-tipo="landing">
+      <div class="anteprima gelato" aria-hidden="true"><b>Gelateria Nuvola</b><i></i><i></i></div>
+      <div><h3>Gelateria Nuvola</h3><p>Landing page per una gelateria artigianale.</p><button class="apri" data-sito="nutrizionista.html">Guarda il sito</button></div>
+    </article>
+    <article data-tipo="landing">
+      <div class="anteprima gelato" aria-hidden="true"><b>Gelateria Nuvola</b><i></i><i></i></div>
+      <div><h3>Gelateria Nuvola</h3><p>Landing page per una gelateria artigianale.</p><button class="apri" data-sito="fotografo.html">Guarda il sito</button></div>
     </article>
   </main>
 
@@ -57,10 +47,9 @@
     <a href="mailto:tuaemail@esempio.it">tuaemail@esempio.it</a>
   </footer>
 
-  <dialog aria-labelledby="titolo">
-    <h3 id="titolo"></h3>
-    <div id="grande"></div>
-    <form method="dialog"><button>Chiudi</button></form>
+  <dialog aria-label="Anteprima del sito">
+    <form method="dialog"><button>Chiudi ✕</button></form>
+    <iframe title="Sito dimostrativo"></iframe>
   </dialog>
 
   <script src="script.js"></script>

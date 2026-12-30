@@ -1,4 +1,4 @@
-    const filtri = document.querySelectorAll("[data-filtro]");
+const filtri = document.querySelectorAll("[data-filtro]");
 const progetti = document.querySelectorAll("article");
 const finestra = document.querySelector("dialog");
 
@@ -8,9 +8,9 @@ filtri.forEach(bottone => bottone.addEventListener("click", () => {
   progetti.forEach(p => p.hidden = scelta !== "tutti" && p.dataset.tipo !== scelta);
 }));
 
-document.querySelectorAll(".apri").forEach(bottone => bottone.addEventListener("click", () => {
-  const progetto = bottone.closest("article");
-  document.querySelector("#titolo").textContent = progetto.querySelector("h3").textContent;
-  document.querySelector("#grande").replaceChildren(progetto.querySelector(".anteprima").cloneNode(true));
+const cornice = document.querySelector("iframe");
+document.querySelectorAll(".apri").forEach(b => b.addEventListener("click", () => {
+  cornice.src = b.dataset.sito;
   finestra.showModal();
 }));
+finestra.addEventListener("close", () => cornice.removeAttribute("src"));

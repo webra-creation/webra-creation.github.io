@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matteo Riva — Fotografia Editoriale &amp; Reportage</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Serif editoriale) & Inter (Sans-serif pulito) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome per icone minimaliste -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        studioBlack: '#0D0D0D',
+                        studioSurface: '#161616',
+                        studioText: '#F5F3EF',
+                        studioMuted: '#9E9B95',
+                        studioSand: '#C8B6A6',
+                        studioSandHover: '#B5A18F',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Stili personalizzati per estetica fine-art */
+        body {
+            background-color: #0D0D0D;
+            color: #F5F3EF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .border-hairline {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: #C8B6A6;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        /* Transizioni carosello */
+        .carousel-slide {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1.2s ease;
+            transform: scale(1.03);
+        }
+        .carousel-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+        /* Filtri portfolio */
+        .filter-btn.active {
+            color: #0D0D0D;
+            background-color: #C8B6A6;
+            border-color: #C8B6A6;
+        }
+        /* Animazione leggera lightbox */
+        #lightbox.show {
+            display: flex;
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Custom scrollbar sobria */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A2A2A;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C8B6A6;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-studioSand selection:text-studioBlack">
+
+    <!-- ========================================= -->
+    <!-- 1. NAVBAR MINIMALISTA FISSA               -->
+    <!-- ========================================= -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-studioBlack/85 backdrop-blur-md border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="group flex flex-col leading-none">
+                    <span class="font-serif text-2xl sm:text-3xl tracking-[0.22em] text-studioText font-medium uppercase group-hover:text-studioSand transition-colors">
+                        Matteo Riva
+                    </span>
+                    <span class="text-[9px] sm:text-[10px] tracking-[0.35em] text-studioMuted uppercase mt-1">
+                        Fotografia Editoriale &amp; Reportage
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-9">
+                    <a href="#chi-sono" class="nav-link text-xs uppercase tracking-[0.2em] text-studioText/85 hover:text-studioSand transition-colors">Chi Sono</a>
+                    <a href="#carosello" class="nav-link text-xs uppercase tracking-[0.2em] text-studioText/85 hover:text-studioSand transition-colors">Carosello</a>
+                    <a href="#servizi" class="nav-link text-xs uppercase tracking-[0.2em] text-studioText/85 hover:text-studioSand transition-colors">Servizi</a>
+                    <a href="#portfolio" class="nav-link text-xs uppercase tracking-[0.2em] text-studioText/85 hover:text-studioSand transition-colors">Portfolio</a>
+                    <a href="#contatti" class="text-xs uppercase tracking-[0.2em] text-studioSand border border-studioSand/60 hover:bg-studioSand hover:text-studioBlack px-5 py-2.5 transition-all">Contatti</a>
+                </nav>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobile-menu-btn" aria-label="Apri menu" class="md:hidden text-studioText hover:text-studioSand p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-studioSurface border-t border-hairline">
+            <div class="px-4 py-5 space-y-3">
+                <a href="#carosello" class="mobile-link block text-xs uppercase tracking-[0.22em] text-studioText hover:text-studioSand py-2 px-3">Carosello</a>
+                <a href="#portfolio" class="mobile-link block text-xs uppercase tracking-[0.22em] text-studioText hover:text-studioSand py-2 px-3">Portfolio</a>
+                <a href="#servizi" class="mobile-link block text-xs uppercase tracking-[0.22em] text-studioText hover:text-studioSand py-2 px-3">Servizi</a>
+                <a href="#chi-sono" class="mobile-link block text-xs uppercase tracking-[0.22em] text-studioText hover:text-studioSand py-2 px-3">Chi Sono</a>
+                <a href="#contatti" class="mobile-link block text-xs uppercase tracking-[0.22em] text-studioSand border border-studioSand/40 text-center py-3 mt-2">Contatti</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ========================================= -->
+        <!-- 1. HERO SECTION FULL-VIEWPORT             -->
+        <!-- ========================================= -->
+        <section id="home" class="relative min-h-screen flex items-end sm:items-center justify-center overflow-hidden pt-20">
+            <!-- Background Photography -->
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1920&q=85"
+                 alt="Fotografia editoriale atmosferica tra luce e ombre"
+                 onerror="this.src='https://placehold.co/1920x1080/0D0D0D/C8B6A6?text=MATTEO+RIVA+FOTOGRAFIA'"
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-55">
+            <!-- Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-studioBlack via-studioBlack/55 to-studioBlack/40"></div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 sm:py-28 text-center">
+                <p class="text-studioSand text-[11px] sm:text-xs uppercase tracking-[0.35em] mb-6">
+                    Milano &bull; Bologna &bull; Worldwide
+                </p>
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-normal text-studioText leading-[1.06] tracking-tight mb-7">
+                    Luce, ombre e storie che <span class="italic text-studioSand">restano nel tempo</span>
+                </h1>
+                <p class="text-studioMuted text-sm sm:text-lg font-light max-w-2xl mx-auto leading-relaxed mb-10">
+                    Fotografia editoriale, ritratti intimi e reportage d'autore tra pellicola analogica e digitale. Un racconto visivo essenziale, pensato per non passare mai di moda.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-studioSand hover:bg-studioSandHover text-studioBlack text-xs font-semibold uppercase tracking-[0.22em] px-8 py-4 transition-all">
+                        Esplora il Portfolio
+                    </a>
+                    <a href="#contatti" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 border border-studioText/35 hover:border-studioSand hover:text-studioSand text-studioText text-xs font-medium uppercase tracking-[0.22em] px-8 py-4 transition-all">
+                        Richiedi Disponibilità
+                    </a>
+                </div>
+            </div>
+        </section>
+
+         <!-- ========================================= -->
+        <!-- 2. CHI SONO (SPLIT ASIMMETRICO)           -->
+        <!-- ========================================= -->
+        <section id="chi-sono" class="py-20 lg:py-28 bg-studioSurface border-t border-hairline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    <!-- Ritratto del Fotografo -->
+                    <div class="lg:col-span-5">
+                        <div class="relative border border-hairline p-3 bg-studioBlack">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85"
+                                 alt="Ritratto fittizio del fotografo Matteo Riva"
+                                 onerror="this.src='https://placehold.co/700x850/161616/C8B6A6?text=MATTEO+RIVA'"
+                                 class="w-full h-96 sm:h-[480px] object-cover grayscale contrast-110">
+                        </div>
+                    </div>
+
+                    <!-- Biografia + Stat Strip -->
+                    <div class="lg:col-span-7">
+                        <p class="text-studioSand text-[11px] uppercase tracking-[0.3em] mb-3">Chi Sono</p>
+                        <h2 class="font-serif text-3xl sm:text-5xl text-studioText font-normal leading-tight mb-6">
+                            Dodici anni di luce naturale, pellicola e sguardi silenziosi
+                        </h2>
+                        <p class="text-studioMuted text-sm sm:text-base leading-relaxed mb-4">
+                            Nato a Bologna e basato a Milano, lavoro da oltre dodici anni tra fotografia editoriale, ritrattistica e reportage narrativo. Il mio percorso unisce la rapidità del digitale al ritmo lento e riflessivo della pellicola analogica 35mm e medio formato.
+                        </p>
+                        <p class="text-studioMuted text-sm sm:text-base leading-relaxed mb-10">
+                            Credo che le immagini migliori nascano dall'attesa e dalla fiducia: meno attrezzatura, più attenzione alle persone e alle atmosfere reali.
+                        </p>
+
+                        <!-- Stat Strip Minimale -->
+                        <div class="grid grid-cols-3 gap-6 pt-8 border-t border-hairline">
+                            <div>
+                                <span class="block font-serif text-3xl sm:text-4xl text-studioSand">180+</span>
+                                <span class="block text-[10px] sm:text-xs uppercase tracking-[0.2em] text-studioMuted mt-1">Reportage</span>
+                            </div>
+                            <div>
+                                <span class="block font-serif text-3xl sm:text-4xl text-studioSand">12</span>
+                                <span class="block text-[10px] sm:text-xs uppercase tracking-[0.2em] text-studioMuted mt-1">Anni d'Esperienza</span>
+                            </div>
+                            <div>
+                                <span class="block font-serif text-3xl sm:text-4xl text-studioSand">4</span>
+                                <span class="block text-[10px] sm:text-xs uppercase tracking-[0.2em] text-studioMuted mt-1">Mostre Personali</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- 3. CAROSELLO INTERATTIVO "IN EVIDENZA"    -->
+        <!-- ========================================= -->
+        <section id="carosello" class="py-20 lg:py-28 bg-studioBlack border-t border-hairline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Intestazione Sezione -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <p class="text-studioSand text-[11px] uppercase tracking-[0.3em] mb-2">In Evidenza</p>
+                        <h2 class="font-serif text-3xl sm:text-5xl text-studioText font-normal">Selezione d'Autore</h2>
+                    </div>
+                    <!-- Contatore Slide & Toggle Autoplay -->
+                    <div class="flex items-center gap-5">
+                        <button id="autoplay-toggle" type="button" onclick="toggleAutoplay()" class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-studioMuted hover:text-studioSand border border-hairline px-3.5 py-2 transition-colors">
+                            <i id="autoplay-icon" class="fa-solid fa-pause text-[10px]"></i>
+                            <span id="autoplay-label">Autoplay</span>
+                        </button>
+                        <div class="font-serif text-2xl sm:text-3xl tracking-widest text-studioText">
+                            <span id="slide-current" class="text-studioSand">01</span>
+                            <span class="text-studioMuted/50 mx-1">/</span>
+                            <span id="slide-total" class="text-studioMuted">05</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Container Slider -->
+                <div id="carousel-wrapper" class="relative w-full bg-[#0A0A0A] border border-hairline overflow-hidden group">
+                    <!-- Slides generate e gestite via JS o inline -->
+                    <div id="carousel-slides" class="relative w-full" style="height: clamp(320px, 65vh, 620px);">
+                        <!-- Slide 1 -->
+                        <div class="carousel-slide active absolute inset-0 w-full h-full flex flex-col bg-[#0A0A0A]" data-index="0">
+                            <div class="flex-1 min-h-0 w-full flex items-center justify-center p-2 sm:p-4">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=85"
+                                     alt="Ritratto editoriale in luce naturale"
+                                     onerror="this.src='https://placehold.co/1600x900/161616/C8B6A6?text=RITRATTO+EDITORIALE'"
+                                     class="max-w-full max-h-full w-auto h-auto object-contain object-center">
+                            </div>
+                            <div class="shrink-0 bg-studioSurface/95 border-t border-hairline px-5 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-studioSand text-[10px] sm:text-xs uppercase tracking-[0.28em] block mb-0.5">Ritratti &bull; Milano</span>
+                                    <h3 class="font-serif text-xl sm:text-2xl text-studioText italic">Silenzi di Luce</h3>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-[0.2em] text-studioText/75 border-l border-studioSand/60 pl-3 font-light">
+                                    Leica M11 &bull; 50mm f/1.4 &bull; ISO 200
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="carousel-slide absolute inset-0 w-full h-full flex flex-col bg-[#0A0A0A]" data-index="2">
+                            <div class="flex-1 min-h-0 w-full flex items-center justify-center p-2 sm:p-4">
+                                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=85"
+                                     alt="Fotografia di architettura minimalista"
+                                     onerror="this.src='https://placehold.co/1600x900/161616/C8B6A6?text=ARCHITETTURA+MINIMALISTA'"
+                                     class="max-w-full max-h-full w-auto h-auto object-contain object-center">
+                            </div>
+                            <div class="shrink-0 bg-studioSurface/95 border-t border-hairline px-5 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-studioSand text-[10px] sm:text-xs uppercase tracking-[0.28em] block mb-0.5">Architettura &bull; Bologna</span>
+                                    <h3 class="font-serif text-xl sm:text-2xl text-studioText italic">Geometrie di Pietra</h3>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-[0.2em] text-studioText/75 border-l border-studioSand/60 pl-3 font-light">
+                                    Hasselblad X2D &bull; 38mm f/2.5 &bull; ISO 64
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 4 -->
+                        <div class="carousel-slide absolute inset-0 w-full h-full flex flex-col bg-[#0A0A0A]" data-index="3">
+                            <div class="flex-1 min-h-0 w-full flex items-center justify-center p-2 sm:p-4">
+                                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=85"
+                                     alt="Reportage di viaggio tra nebbia e montagne"
+                                     onerror="this.src='https://placehold.co/1600x900/161616/C8B6A6?text=REPORTAGE+VIAGGI'"
+                                     class="max-w-full max-h-full w-auto h-auto object-contain object-center">
+                            </div>
+                            <div class="shrink-0 bg-studioSurface/95 border-t border-hairline px-5 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-studioSand text-[10px] sm:text-xs uppercase tracking-[0.28em] block mb-0.5">Viaggi &bull; Dolomiti</span>
+                                    <h3 class="font-serif text-xl sm:text-2xl text-studioText italic">Alba oltre la Nebbia</h3>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-[0.2em] text-studioText/75 border-l border-studioSand/60 pl-3 font-light">
+                                    Fujifilm GFX &bull; 45mm f/4 &bull; ISO 100
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 5 -->
+                        <div class="carousel-slide absolute inset-0 w-full h-full flex flex-col bg-[#0A0A0A]" data-index="4">
+                            <div class="flex-1 min-h-0 w-full flex items-center justify-center p-2 sm:p-4">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1600&q=85"
+                                     alt="Ritratto in bianco e nero editoriale"
+                                     onerror="this.src='https://placehold.co/1600x900/161616/C8B6A6?text=BIANCO+E+NERO+EDITORIALE'"
+                                     class="max-w-full max-h-full w-auto h-auto object-contain object-center grayscale contrast-125">
+                            </div>
+                            <div class="shrink-0 bg-studioSurface/95 border-t border-hairline px-5 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-studioSand text-[10px] sm:text-xs uppercase tracking-[0.28em] block mb-0.5">Bianco &amp; Nero &bull; Roma</span>
+                                    <h3 class="font-serif text-xl sm:text-2xl text-studioText italic">Contrasto Analogico</h3>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-[0.2em] text-studioText/75 border-l border-studioSand/60 pl-3 font-light">
+                                    Ilford HP5 400 &bull; Leica M6 &bull; 35mm f/2
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pulsanti Precedente / Successivo -->
+                    <button type="button" onclick="prevSlide()" aria-label="Slide precedente" class="absolute left-3 sm:left-5 top-[42%] -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center bg-studioBlack/75 hover:bg-studioSand text-studioText hover:text-studioBlack border border-hairline transition-all z-20">
+                        <i class="fa-solid fa-chevron-left text-sm"></i>
+                    </button>
+                    <button type="button" onclick="nextSlide()" aria-label="Slide successiva" class="absolute right-3 sm:right-5 top-[42%] -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center bg-studioBlack/75 hover:bg-studioSand text-studioText hover:text-studioBlack border border-hairline transition-all z-20">
+                        <i class="fa-solid fa-chevron-right text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Indicatori (Pagination Dots) -->
+                <div class="flex items-center justify-center gap-3 mt-6" id="carousel-dots">
+                    <button type="button" onclick="goToSlide(0)" aria-label="Vai alla slide 1" class="dot-btn h-1.5 w-8 bg-studioSand transition-all"></button>
+                    <button type="button" onclick="goToSlide(1)" aria-label="Vai alla slide 2" class="dot-btn h-1.5 w-4 bg-white/20 hover:bg-white/50 transition-all"></button>
+                    <button type="button" onclick="goToSlide(2)" aria-label="Vai alla slide 3" class="dot-btn h-1.5 w-4 bg-white/20 hover:bg-white/50 transition-all"></button>
+                    <button type="button" onclick="goToSlide(3)" aria-label="Vai alla slide 4" class="dot-btn h-1.5 w-4 bg-white/20 hover:bg-white/50 transition-all"></button>
+                    <button type="button" onclick="goToSlide(4)" aria-label="Vai alla slide 5" class="dot-btn h-1.5 w-4 bg-white/20 hover:bg-white/50 transition-all"></button>
+                </div>
+            </div>
+        </section>
+        <!-- ========================================= -->
+        <!-- 4. SERVIZI FOTOGRAFICI (3 CARD)           -->
+        <!-- ========================================= -->
+        <section id="servizi" class="py-20 lg:py-28 bg-studioBlack border-t border-hairline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-14">
+                    <p class="text-studioSand text-[11px] uppercase tracking-[0.3em] mb-2">Servizi</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-studioText font-normal">Approccio &amp; Commissioni</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="bg-studioSurface border border-hairline p-8 sm:p-10 flex flex-col justify-between hover:border-studioSand/50 transition-colors">
+                        <div>
+                            <span class="font-serif text-studioSand text-xl italic block mb-4">01.</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-studioText mb-4">Ritratti &amp; Editoriale</h3>
+                            <p class="text-studioMuted text-sm leading-relaxed mb-6">
+                                Sessioni fotografiche intime per artisti, professionisti, magazine e progetti personali. Lavoriamo con luce naturale o in studio, su digitale e medio formato.
+                            </p>
+                        </div>
+                        <div class="pt-5 border-t border-hairline flex items-center justify-between text-xs uppercase tracking-[0.18em]">
+                            <span class="text-studioMuted">A partire da</span>
+                            <span class="text-studioSand font-medium">€ 450</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-studioSurface border border-hairline p-8 sm:p-10 flex flex-col justify-between hover:border-studioSand/50 transition-colors">
+                        <div>
+                            <span class="font-serif text-studioSand text-xl italic block mb-4">02.</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-studioText mb-4">Reportage di Matrimonio</h3>
+                            <p class="text-studioMuted text-sm leading-relaxed mb-6">
+                                Un racconto discreto e senza pose forzate dell'intera giornata. Catturiamo sguardi, emozioni e dettagli autentici per un album che resiste al tempo.
+                            </p>
+                        </div>
+                        <div class="pt-5 border-t border-hairline flex items-center justify-between text-xs uppercase tracking-[0.18em]">
+                            <span class="text-studioMuted">A partire da</span>
+                            <span class="text-studioSand font-medium">€ 2.200</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-studioSurface border border-hairline p-8 sm:p-10 flex flex-col justify-between hover:border-studioSand/50 transition-colors">
+                        <div>
+                            <span class="font-serif text-studioSand text-xl italic block mb-4">03.</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-studioText mb-4">Architettura &amp; Brand</h3>
+                            <p class="text-studioMuted text-sm leading-relaxed mb-6">
+                                Servizi fotografici dedicati a studi di architettura, boutique hotel, atelier artigianali e brand indipendenti alla ricerca di un'identità visiva coerente.
+                            </p>
+                        </div>
+                        <div class="pt-5 border-t border-hairline flex items-center justify-between text-xs uppercase tracking-[0.18em]">
+                            <span class="text-studioMuted">Su preventivo</span>
+                            <span class="text-studioSand font-medium">Custom</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- 5. PORTFOLIO CON FILTRI E LIGHTBOX        -->
+        <!-- ========================================= -->
+        <section id="portfolio" class="py-20 lg:py-28 bg-studioSurface border-t border-hairline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <p class="text-studioSand text-[11px] uppercase tracking-[0.3em] mb-2">Archivio</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-studioText font-normal mb-4">Portfolio Selezionato</h2>
+                    <p class="text-studioMuted text-sm sm:text-base font-light">
+                        Esplora i progetti per categoria. Clicca su qualsiasi fotografia per aprirla a schermo intero.
+                    </p>
+                </div>
+
+                <!-- Filtri Categoria -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="portfolio-filters">
+                    <button type="button" onclick="filterPortfolio('tutti', this)" class="filter-btn active px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] border border-hairline text-studioText hover:border-studioSand transition-all">Tutti</button>
+                    <button type="button" onclick="filterPortfolio('ritratti', this)" class="filter-btn px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] border border-hairline text-studioMuted hover:text-studioText hover:border-studioSand transition-all">Ritratti</button>
+                    <button type="button" onclick="filterPortfolio('reportage', this)" class="filter-btn px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] border border-hairline text-studioMuted hover:text-studioText hover:border-studioSand transition-all">Reportage</button>
+                    <button type="button" onclick="filterPortfolio('architettura', this)" class="filter-btn px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] border border-hairline text-studioMuted hover:text-studioText hover:border-studioSand transition-all">Architettura</button>
+                    <button type="button" onclick="filterPortfolio('viaggi', this)" class="filter-btn px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] border border-hairline text-studioMuted hover:text-studioText hover:border-studioSand transition-all">Viaggi</button>
+                </div>
+
+                <!-- Griglia 3 Colonne -->
+                <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Item 1 -->
+                    <div class="portfolio-item group relative aspect-[4/5] overflow-hidden bg-studioBlack border border-hairline cursor-pointer" data-category="ritratti" onclick="openLightbox(0)">
+                        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=900&q=85" alt="Ritratto minimalista in studio" onerror="this.src='https://placehold.co/700x875/161616/C8B6A6?text=RITRATTO'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-studioBlack/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <span class="text-studioSand text-[10px] uppercase tracking-[0.25em] mb-1">Ritratti</span>
+                            <h3 class="font-serif text-2xl text-studioText italic">Ombre sul Volto</h3>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="portfolio-item group relative aspect-[4/5] overflow-hidden bg-studioBlack border border-hairline cursor-pointer" data-category="reportage" onclick="openLightbox(1)">
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85" alt="Reportage di matrimonio spontaneo" onerror="this.src='https://placehold.co/700x875/161616/C8B6A6?text=REPORTAGE'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-studioBlack/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <span class="text-studioSand text-[10px] uppercase tracking-[0.25em] mb-1">Reportage</span>
+                            <h3 class="font-serif text-2xl text-studioText italic">L'Istante Perfetto</h3>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="portfolio-item group relative aspect-[4/5] overflow-hidden bg-studioBlack border border-hairline cursor-pointer" data-category="architettura" onclick="openLightbox(2)">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" alt="Linee architettoniche moderne" onerror="this.src='https://placehold.co/700x875/161616/C8B6A6?text=ARCHITETTURA'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-studioBlack/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <span class="text-studioSand text-[10px] uppercase tracking-[0.25em] mb-1">Architettura</span>
+                            <h3 class="font-serif text-2xl text-studioText italic">Prospettive Verticali</h3>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="portfolio-item group relative aspect-[4/5] overflow-hidden bg-studioBlack border border-hairline cursor-pointer" data-category="viaggi" onclick="openLightbox(3)">
+                        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=85" alt="Strada nel deserto al tramonto" onerror="this.src='https://placehold.co/700x875/161616/C8B6A6?text=VIAGGI'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-studioBlack/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <span class="text-studioSand text-[10px] uppercase tracking-[0.25em] mb-1">Viaggi</span>
+                            <h3 class="font-serif text-2xl text-studioText italic">Verso l'Orizzonte</h3>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="portfolio-item group relative aspect-[4/5] overflow-hidden bg-studioBlack border border-hairline cursor-pointer" data-category="ritratti" onclick="openLightbox(4)">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85" alt="Ritratto maschile in luce soffusa" onerror="this.src='https://placehold.co/700x875/161616/C8B6A6?text=RITRATTO+2'" class="w-full h-full object-cover grayscale group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-studioBlack/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <span class="text-studioSand text-[10px] uppercase tracking-[0.25em] mb-1">Ritratti</span>
+                            <h3 class="font-serif text-2xl text-studioText italic">Studio in Grigio</h3>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="portfolio-item group relative aspect-[4/5] overflow-hidden bg-studioBlack border border-hairline cursor-pointer" data-category="architettura" onclick="openLightbox(5)">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85" alt="Interno contemporaneo di design" onerror="this.src='https://placehold.co/700x875/161616/C8B6A6?text=INTERNI+DESIGN'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-studioBlack/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <span class="text-studioSand text-[10px] uppercase tracking-[0.25em] mb-1">Architettura</span>
+                            <h3 class="font-serif text-2xl text-studioText italic">Abitare il Silenzio</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- 6. CONTATTI & MODULO DIMOSTRATIVO         -->
+        <!-- ========================================= -->
+        <section id="contatti" class="py-20 lg:py-28 bg-studioBlack border-t border-hairline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                    <!-- Info Studio Immaginario -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div>
+                            <p class="text-studioSand text-[11px] uppercase tracking-[0.3em] mb-2">Contatti</p>
+                            <h2 class="font-serif text-3xl sm:text-5xl text-studioText font-normal mb-4">Iniziamo un racconto</h2>
+                            <p class="text-studioMuted text-sm leading-relaxed">
+                                Disponibile per commissioni editoriali, matrimoni e progetti di brand in Italia e all'estero.
+                            </p>
+                        </div>
+
+                        <div class="space-y-5 pt-4 border-t border-hairline text-sm">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-[0.25em] text-studioSand mb-1">Studio (immaginario)</span>
+                                <p class="text-studioText">Via delle Arti 14, 20121 Milano (MI)</p>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-[0.25em] text-studioSand mb-1">Email (fittizia)</span>
+                                <p class="text-studioText">studio@matteoriva-demo.it</p>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-[0.25em] text-studioSand mb-1">Telefono (fittizio)</span>
+                                <p class="text-studioText">+39 02 0000 0000</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Locale Dimostrativo -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-studioSurface border border-hairline p-8 sm:p-10">
+                            <!-- Avviso Demo Chiaro -->
+                            <div class="mb-6 border border-studioSand/35 bg-studioBlack/60 px-4 py-3 text-xs text-studioMuted flex items-start gap-3">
+                                <i class="fa-solid fa-circle-info text-studioSand mt-0.5"></i>
+                                <span><strong class="text-studioText">Modulo dimostrativo:</strong> funziona solo in locale nel browser e non invia alcun dato reale a server esterni o indirizzi email.</span>
+                            </div>
+
+                            <!-- Conferma inline dopo invio -->
+                            <div id="demo-form-success" class="hidden mb-6 border border-emerald-500/40 bg-emerald-950/30 px-5 py-4 text-sm text-emerald-200 flex items-start gap-3">
+                                <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                                <div>
+                                    <p class="font-medium">Richiesta simulata con successo!</p>
+                                    <p id="demo-form-summary" class="text-xs text-emerald-300/80 mt-1">Nessun dato è stato trasmesso realmente.</p>
+                                </div>
+                            </div>
+
+                            <form id="demo-contact-form" onsubmit="handleDemoSubmit(event)" class="space-y-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="nome" class="block text-[10px] uppercase tracking-[0.22em] text-studioMuted mb-2">Nome *</label>
+                                        <input type="text" id="nome" required placeholder="Es. Chiara Conti" class="w-full bg-studioBlack border border-hairline focus:border-studioSand text-studioText px-4 py-3 text-sm outline-none transition-colors">
+                                    </div>
+                                    <div>
+                                        <label for="email" class="block text-[10px] uppercase tracking-[0.22em] text-studioMuted mb-2">Email *</label>
+                                        <input type="email" id="email" required placeholder="chiara@esempio.it" class="w-full bg-studioBlack border border-hairline focus:border-studioSand text-studioText px-4 py-3 text-sm outline-none transition-colors">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="servizio" class="block text-[10px] uppercase tracking-[0.22em] text-studioMuted mb-2">Tipo di Servizio *</label>
+                                        <select id="servizio" required class="w-full bg-studioBlack border border-hairline focus:border-studioSand text-studioText px-4 py-3 text-sm outline-none transition-colors">
+                                            <option value="Ritratti & Editoriale">Ritratti &amp; Editoriale</option>
+                                            <option value="Reportage di Matrimonio">Reportage di Matrimonio</option>
+                                            <option value="Architettura & Brand">Architettura &amp; Brand</option>
+                                            <option value="Altro Progetto">Altro Progetto</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="data" class="block text-[10px] uppercase tracking-[0.22em] text-studioMuted mb-2">Data indicativa</label>
+                                        <input type="date" id="data" class="w-full bg-studioBlack border border-hairline focus:border-studioSand text-studioText px-4 py-3 text-sm outline-none transition-colors">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="messaggio" class="block text-[10px] uppercase tracking-[0.22em] text-studioMuted mb-2">Messaggio *</label>
+                                    <textarea id="messaggio" rows="4" required placeholder="Raccontami brevemente la tua idea, il luogo e le tempistiche..." class="w-full bg-studioBlack border border-hairline focus:border-studioSand text-studioText px-4 py-3 text-sm outline-none resize-y transition-colors"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-studioSand hover:bg-studioSandHover text-studioBlack text-xs font-semibold uppercase tracking-[0.22em] px-9 py-4 transition-colors">
+                                    Invia Richiesta (Demo) <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================= -->
+    <!-- 8. FOOTER MINIMALE                        -->
+    <!-- ========================================= -->
+    <footer class="bg-studioBlack border-t border-hairline py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-studioMuted">
+            <p>&copy; 2026 Matteo Riva Fotografia — Sito vetrina dimostrativo con dati di fantasia</p>
+            <div class="flex items-center space-x-6 uppercase tracking-[0.2em] text-[10px]">
+                <a href="#carosello" class="hover:text-studioSand transition-colors">Carosello</a>
+                <a href="#portfolio" class="hover:text-studioSand transition-colors">Portfolio</a>
+                <a href="#contatti" class="hover:text-studioSand transition-colors">Contatti</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================= -->
+    <!-- LIGHTBOX MODAL FULL-SCREEN                -->
+    <!-- ========================================= -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-studioBlack/95 backdrop-blur-sm p-4 sm:p-8" onclick="handleLightboxBackdrop(event)">
+        <button type="button" onclick="closeLightbox()" aria-label="Chiudi lightbox" class="absolute top-5 right-5 sm:top-8 sm:right-8 w-11 h-11 flex items-center justify-center text-studioText hover:text-studioSand border border-hairline transition-colors z-50">
+            <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+
+        <button type="button" onclick="prevLightbox()" aria-label="Foto precedente" class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center text-studioText hover:text-studioSand bg-studioBlack/60 border border-hairline transition-colors z-50">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button type="button" onclick="nextLightbox()" aria-label="Foto successiva" class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center text-studioText hover:text-studioSand bg-studioBlack/60 border border-hairline transition-colors z-50">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="relative max-w-5xl w-full flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto object-contain border border-hairline shadow-2xl">
+            <div class="mt-5 text-center">
+                <span id="lightbox-category" class="text-studioSand text-[10px] uppercase tracking-[0.28em] block mb-1"></span>
+                <h3 id="lightbox-title" class="font-serif text-2xl sm:text-3xl text-studioText italic"></h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- JAVASCRIPT INTERATTIVO                    -->
+    <!-- ========================================= -->
+    <script>
+        // Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // -------------------------
+        // LOGICA CAROSELLO
+        // -------------------------
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot-btn');
+        const slideCurrentEl = document.getElementById('slide-current');
+        const carouselWrapper = document.getElementById('carousel-wrapper');
+        let autoplayActive = true;
+        let autoplayInterval = null;
+
+        function updateCarousel(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.remove('w-4', 'bg-white/20');
+                    dot.classList.add('w-8', 'bg-studioSand');
+                } else {
+                    dot.classList.remove('w-8', 'bg-studioSand');
+                    dot.classList.add('w-4', 'bg-white/20');
+                }
+            });
+            slideCurrentEl.textContent = String(index + 1).padStart(2, '0');
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            updateCarousel((currentSlide + 1) % slides.length);
+        }
+
+        function prevSlide() {
+            updateCarousel((currentSlide - 1 + slides.length) % slides.length);
+        }
+
+        function goToSlide(index) {
+            updateCarousel(index);
+        }
+
+        function startAutoplay() {
+            stopAutoplay();
+            if (autoplayActive) {
+                autoplayInterval = setInterval(nextSlide, 5500);
+            }
+        }
+
+        function stopAutoplay() {
+            if (autoplayInterval) {
+                clearInterval(autoplayInterval);
+                autoplayInterval = null;
+            }
+        }
+
+        function toggleAutoplay() {
+            autoplayActive = !autoplayActive;
+            const icon = document.getElementById('autoplay-icon');
+            const label = document.getElementById('autoplay-label');
+            if (autoplayActive) {
+                icon.className = 'fa-solid fa-pause text-[10px]';
+                label.textContent = 'Autoplay';
+                startAutoplay();
+            } else {
+                icon.className = 'fa-solid fa-play text-[10px]';
+                label.textContent = 'Riprendi';
+                stopAutoplay();
+            }
+        }
+
+        // Pausa autoplay su hover
+        carouselWrapper.addEventListener('mouseenter', stopAutoplay);
+        carouselWrapper.addEventListener('mouseleave', () => {
+            if (autoplayActive) startAutoplay();
+        });
+
+        // Avvio iniziale
+        startAutoplay();
+
+        // -------------------------
+        // FILTRI PORTFOLIO
+        // -------------------------
+        function filterPortfolio(category, button) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            document.querySelectorAll('.portfolio-item').forEach(item => {
+                const itemCat = item.getAttribute('data-category');
+                item.style.display = (category === 'tutti' || itemCat === category) ? 'block' : 'none';
+            });
+        }
+
+        // -------------------------
+        // LIGHTBOX PORTFOLIO
+        // -------------------------
+        const portfolioData = [
+            { src: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1400&q=90', category: 'Ritratti', title: 'Ombre sul Volto' },
+            { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=90', category: 'Reportage', title: "L'Istante Perfetto" },
+            { src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=90', category: 'Architettura', title: 'Prospettive Verticali' },
+            { src: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1400&q=90', category: 'Viaggi', title: "Verso l'Orizzonte" },
+            { src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1400&q=90', category: 'Ritratti', title: 'Studio in Grigio' },
+            { src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=90', category: 'Architettura', title: 'Abitare il Silenzio' }
+        ];
+
+        let currentLightboxIndex = 0;
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCat = document.getElementById('lightbox-category');
+        const lightboxTitle = document.getElementById('lightbox-title');
+
+        function renderLightbox(index) {
+            const item = portfolioData[index];
+            lightboxImg.src = item.src;
+            lightboxImg.alt = item.title;
+            lightboxCat.textContent = item.category;
+            lightboxTitle.textContent = item.title;
+            currentLightboxIndex = index;
+        }
+
+        function openLightbox(index) {
+            renderLightbox(index);
+            lightbox.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function nextLightbox() {
+            renderLightbox((currentLightboxIndex + 1) % portfolioData.length);
+        }
+
+        function prevLightbox() {
+            renderLightbox((currentLightboxIndex - 1 + portfolioData.length) % portfolioData.length);
+        }
+
+        function handleLightboxBackdrop(e) {
+            if (e.target === lightbox) closeLightbox();
+        }
+
+        // Navigazione da tastiera (Frecce per carosello o lightbox, ESC per chiudere)
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('show')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') nextLightbox();
+                if (e.key === 'ArrowLeft') prevLightbox();
+            } else {
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'ArrowLeft') prevSlide();
+            }
+        });
+
+        // -------------------------
+        // FORM DIMOSTRATIVO LOCALE
+        // -------------------------
+        function handleDemoSubmit(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nome').value.trim();
+            const servizio = document.getElementById('servizio').value;
+            const successBox = document.getElementById('demo-form-success');
+            const summaryText = document.getElementById('demo-form-summary');
+            const form = document.getElementById('demo-contact-form');
+
+            summaryText.textContent = `Grazie ${nome}! Simulazione inviata per "${servizio}". Nessun dato reale è stato spedito o salvato.`;
+            successBox.classList.remove('hidden');
+            form.reset();
+
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 8000);
+        }
+    </script>
+</body>
+</html>
