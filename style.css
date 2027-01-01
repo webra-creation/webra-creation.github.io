@@ -30,4 +30,114 @@ dialog form button { border:0; padding:.6rem 1.75rem; line-height:1.2; font-size
 dialog form button:hover { background:#ddd; color:#000; }
 dialog :focus-visible { outline-color:#fff; outline-offset:0; }
 iframe { width:95vw; height:100%; border:0; background:#fff; }
-@media (max-width:36rem) { article { grid-template-columns:1fr; } }
+
+/* Sezione tipologie di siti */
+.servizi {
+  margin-bottom: 4rem;
+}
+hr{border: 1px solid rgb(20, 48, 43);}
+
+.griglia-tipi {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.card-tipo {
+  background: var(--bianco);
+  border: 2px solid var(--inchiostro);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.card-tipo h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--blu);
+}
+
+.card-tipo p {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.tag-tipo {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.7rem;
+  border: 1.5px solid var(--inchiostro);
+  border-radius: 2rem;
+}
+
+/* Box contatti */
+.form-contatti {
+  background: var(--bianco);
+  border: 2px solid var(--inchiostro);
+  padding: 1.75rem;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.riga-doppio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.form-contatti input,
+.form-contatti select,
+.form-contatti textarea {
+  font: inherit;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid var(--inchiostro);
+  background: var(--carta);
+  color: var(--inchiostro);
+  border-radius: 0.5rem;
+  width: 100%;
+}
+
+.form-contatti textarea {
+  resize: vertical;
+}
+
+.form-contatti button[type="submit"] {
+  align-self: flex-start;
+  background: var(--blu);
+  border-color: var(--blu);
+  color: var(--bianco);
+  font-weight: 700;
+  padding: 0.7rem 1.75rem;
+  margin-top: 0.4rem;
+}
+
+.form-contatti button[type="submit"]:hover {
+  background: var(--inchiostro);
+  border-color: var(--inchiostro);
+}
+
+.mail-diretta {
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 46rem) { .griglia-tipi { grid-template-columns: 1fr; } }
+@media (max-width:36rem) { article { grid-template-columns:1fr; } .riga-doppio { grid-template-columns: 1fr; } }

@@ -3,48 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mario Rossi, portfolio di progetti web</title>
+  <title>Gianluca Poli, portfolio di progetti web</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Mario Rossi</h1>
-    <p>Studio Ingegneria Informatica e costruisco siti chiari, veloci e comodi da usare sul telefono.</p>
+    <h1>Gianluca Poli</h1>
+    <p>Studio Ingegneria Informatica e realizzo siti web moderni, intuitivi e performanti, progettati per offrire un'esperienza semplice, veloce e piacevole.</p>
   </header>
 
   <main>
-    <h2>Progetti dimostrativi</h2>
-    <p class="nota">Attività inventate, create per mostrare cosa so fare.</p>
+    <section class="servizi" aria-labelledby="titolo-servizi">
+      <h2 id="titolo-servizi">Cosa posso realizzare</h2>
+      <p class="nota">Scegli la struttura più adatta alle tue esigenze.</p>
+      <hr>
+      <div class="griglia-tipi">
+        <div class="card-tipo">
+          <span class="tag-tipo">1 pagina</span>
+          <h3>Landing page</h3>
+          <p>Un sito composto da un'unica pagina scorrevole, pensato per presentare in modo diretto chi sei, cosa offri e guidare il visitatore a contattarti.</p>
+        </div>
 
-    <div class="filtri" role="group" aria-label="Filtra i progetti">
-      <button data-filtro="tutti" aria-pressed="true">Tutti</button>
-      <button data-filtro="vetrina" aria-pressed="false">Siti vetrina</button>
-      <button data-filtro="landing" aria-pressed="false">Landing page</button>
-    </div>
+        <div class="card-tipo">
+          <span class="tag-tipo">Più pagine</span>
+          <h3>Sito vetrina</h3>
+          <p>Una struttura completa con più pagine dedicate ciascuna a un argomento specifico (home, servizi, chi siamo, contatti), per organizzare al meglio le informazioni.</p>
+        </div>
 
-    <article data-tipo="vetrina">
-      <div class="anteprima moto" aria-hidden="true"><b>Officina Traverso</b><i></i><i></i></div>
-      <div><h3>Officina Traverso</h3><p>Sito vetrina per un’officina di motard e cross.</p><button class="apri" data-sito="meccanico.html">Guarda il sito</button></div>
-    </article>
-    <article data-tipo="vetrina">
-      <div class="anteprima risto" aria-hidden="true"><b>Trattoria del Ponte</b><i></i><i></i></div>
-      <div><h3>Trattoria del Ponte</h3><p>Sito vetrina con storia, menù e contatti.</p><button class="apri" data-sito="ristorante.html">Guarda il sito</button></div>
-    </article>
-    <article data-tipo="landing">
-      <div class="anteprima gelato" aria-hidden="true"><b>Gelateria Nuvola</b><i></i><i></i></div>
-      <div><h3>Gelateria Nuvola</h3><p>Landing page per una gelateria artigianale.</p><button class="apri" data-sito="nutrizionista.html">Guarda il sito</button></div>
-    </article>
-    <article data-tipo="landing">
-      <div class="anteprima gelato" aria-hidden="true"><b>Gelateria Nuvola</b><i></i><i></i></div>
-      <div><h3>Gelateria Nuvola</h3><p>Landing page per una gelateria artigianale.</p><button class="apri" data-sito="fotografo.html">Guarda il sito</button></div>
-    </article>
+        <div class="card-tipo">
+          <span class="tag-tipo">Negozio online</span>
+          <h3>E-commerce</h3>
+          <p>Un vero e proprio negozio digitale dove i clienti possono sfogliare un catalogo, aggiungere prodotti al carrello e completare gli acquisti in autonomia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="progetti" aria-labelledby="titolo-progetti">
+      <h2 id="titolo-progetti">Progetti dimostrativi</h2>
+      <p class="nota">Attività inventate, create per mostrare cosa so fare.</p>
+
+      <article data-tipo="vetrina">
+        <div class="anteprima moto" aria-hidden="true"><b>Officina di Moto</b><i></i><i></i></div>
+        <div><h3>Officina di Moto</h3><p>Sito vetrina con home, tipi di lavorazioni e contatti.</p><button class="apri" data-sito="meccanico.html">Guarda il sito</button></div>
+      </article>
+      <article data-tipo="vetrina">
+        <div class="anteprima risto" aria-hidden="true"><b>Trattoria Bolognese</b><i></i><i></i></div>
+        <div><h3>Trattoria Bolognese</h3><p>Sito vetrina con storia, menù e contatti.</p><button class="apri" data-sito="ristorante.html">Guarda il sito</button></div>
+      </article>
+      <article data-tipo="landing">
+        <div class="anteprima gelato" aria-hidden="true"><b>Gelateria Nuvola</b><i></i><i></i></div>
+        <div><h3>Nutrizionista</h3><p>Landing page per una nutrizionista. </p><button class="apri" data-sito="nutrizionista.html">Guarda il sito</button></div>
+      </article>
+      <article data-tipo="landing">
+        <div class="anteprima gelato" aria-hidden="true"><b>Gelateria Nuvola</b><i></i><i></i></div>
+        <div><h3>Fotografo</h3><p>Landing page per un fotografo.</p><button class="apri" data-sito="fotografo.html">Guarda il sito</button></div>
+      </article>
+    </section>
   </main>
 
-  <footer>
+<footer>
     <h2>Contatti</h2>
-    <a href="mailto:tuaemail@esempio.it">tuaemail@esempio.it</a>
+    <p class="nota">Compila il modulo qui sotto per richiedere informazioni o un preventivo.</p>
+
+    <form class="form-contatti" action="https://formsubmit.co/webra.creation@gmail.com" method="POST">
+      <!-- Impostazioni facoltative di FormSubmit -->
+      <input type="hidden" name="_subject" value="Nuova richiesta dal portfolio!">
+      <input type="hidden" name="_captcha" value="false">
+
+      <div class="riga-doppio">
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" placeholder="Es. Marco" required>
+        </div>
+
+        <div class="campo">
+          <label for="cognome">Cognome</label>
+          <input type="text" id="cognome" name="cognome" placeholder="Es. Bianchi" required>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="tuaemail@esempio.it" required>
+      </div>
+
+      <div class="campo">
+        <label for="tipo-sito">Tipo di sito</label>
+        <select id="tipo-sito" name="tipo_sito" required>
+          <option value="" disabled selected>Scegli un'opzione...</option>
+          <option value="Landing page">Landing page</option>
+          <option value="Sito vetrina">Sito vetrina</option>
+          <option value="E-commerce">E-commerce</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="descrizione">Descrizione del progetto</label>
+        <textarea id="descrizione" name="descrizione" rows="4" placeholder="Raccontami brevemente la tua idea o le tue esigenze..." required></textarea>
+      </div>
+
+      <button type="submit">Invia richiesta</button>
+    </form>
+
+    <p class="mail-diretta">Oppure scrivimi direttamente a: <a href="mailto:webra.creation@gmail.com">webra.creation@gmail.com</a></p>
   </footer>
 
   <dialog aria-label="Anteprima del sito">
