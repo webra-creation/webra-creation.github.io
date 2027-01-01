@@ -1,4 +1,12 @@
-:root { --carta:#eef2f0; --inchiostro:#14302b; --blu:#2443c4; --bianco:#fff; }
+:root {      
+    --carta: #ece3d6;
+    --inchiostro: #2e221b;
+    --blu: #b84a27;
+    --bianco: #f6f0e7;
+    --btn-submit-testo: #ffffff;
+    --btn-submit-hover-testo: #ffffff;
+    --btn-hover-testo: #ffffff;
+}
 * { box-sizing: border-box; }
 body { margin:0; background:var(--carta); color:var(--inchiostro); font:1.05rem/1.6 "Bricolage Grotesque", system-ui, sans-serif; }
 header, main, footer { max-width:52rem; margin:auto; padding:2rem 1.25rem; }
