@@ -95,10 +95,11 @@
     <h2>Contatti</h2>
     <p class="nota">Compila il modulo qui sotto per richiedere informazioni o un preventivo.</p>
 
-    <form class="form-contatti" action="https://formsubmit.co/webra.creation@gmail.com" method="POST">
-      <!-- Impostazioni facoltative di FormSubmit -->
-      <input type="hidden" name="_subject" value="Nuova richiesta dal portfolio!">
-      <input type="hidden" name="_captcha" value="false">
+  <form class="form-contatti" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="9fdd98d2-8142-46a0-b198-c84954db2f8b">
+      <input type="hidden" name="subject" value="Nuova richiesta dal portfolio!">
+      <input type="hidden" name="from_name" value="Portfolio Webra">
+      <input type="checkbox" name="botcheck" style="display: none;">
 
       <div class="riga-doppio">
         <div class="campo">
