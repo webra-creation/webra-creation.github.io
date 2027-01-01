@@ -1,4 +1,4 @@
-:root {      
+:root {
     --carta: #ece3d6;
     --inchiostro: #2e221b;
     --blu: #b84a27;
@@ -37,13 +37,13 @@ dialog form { width:95vw; min-height:0; display:flex; justify-content:center; al
 dialog form button { border:0; padding:.6rem 1.75rem; line-height:1.2; font-size:1.05rem; font-weight:700; background:#fff; color:#000; }
 dialog form button:hover { background:#ddd; color:#000; }
 dialog :focus-visible { outline-color:#fff; outline-offset:0; }
-iframe { width:95vw; height:100%; border:0; background:#fff; }
+dialog iframe { width:95vw; height:100%; border:0; background:#fff; }
 
 /* Sezione tipologie di siti */
 .servizi {
   margin-bottom: 4rem;
 }
-hr{border: 1px solid rgb(20, 48, 43);}
+hr { border: 1px solid var(--inchiostro); }
 
 .griglia-tipi {
   display: grid;
@@ -145,6 +145,34 @@ hr{border: 1px solid rgb(20, 48, 43);}
 .mail-diretta {
   margin-top: 1.25rem;
   font-size: 0.95rem;
+}
+
+/* Anteprima pulita senza cornici o barre */
+.anteprima-pulita {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.anteprima-pulita iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 720px;
+  border: 0;
+  transform-origin: top left;
+  pointer-events: none;
+  scrollbar-width: none;
+}
+
+.anteprima-pulita iframe::-webkit-scrollbar {
+  display: none;
 }
 
 @media (max-width: 46rem) { .griglia-tipi { grid-template-columns: 1fr; } }
