@@ -111,40 +111,8 @@ hr { border: 1px solid var(--inchiostro); }
   font-size: 0.95rem;
 }
 
-.form-contatti input,
-.form-contatti select,
-.form-contatti textarea {
-  font: inherit;
-  padding: 0.65rem 0.9rem;
-  border: 2px solid var(--inchiostro);
-  background: var(--carta);
-  color: var(--inchiostro);
-  border-radius: 0.5rem;
-  width: 100%;
-}
-
-.form-contatti textarea {
-  resize: vertical;
-}
-
-.form-contatti button[type="submit"] {
-  align-self: flex-start;
-  background: var(--blu);
-  border-color: var(--blu);
-  color: var(--bianco);
-  font-weight: 700;
-  padding: 0.7rem 1.75rem;
-  margin-top: 0.4rem;
-}
-
-.form-contatti button[type="submit"]:hover {
-  background: var(--inchiostro);
-  border-color: var(--inchiostro);
-}
-
 .mail-diretta {
-  margin-top: 1.25rem;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
 }
 
 /* Anteprima pulita senza cornici o barre */

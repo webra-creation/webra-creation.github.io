@@ -93,50 +93,13 @@
 
   <footer>
     <h2>Contatti</h2>
-    <p class="nota">Compila il modulo qui sotto per richiedere informazioni o un preventivo.</p>
-
-  <form class="form-contatti" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="9fdd98d2-8142-46a0-b198-c84954db2f8b">
-      <input type="hidden" name="subject" value="Nuova richiesta dal portfolio!">
-      <input type="hidden" name="from_name" value="Portfolio Webra">
-      <input type="checkbox" name="botcheck" style="display: none;">
-
-      <div class="riga-doppio">
-        <div class="campo">
-          <label for="nome">Nome</label>
-          <input type="text" id="nome" name="nome" placeholder="Es. Marco" required>
-        </div>
-
-        <div class="campo">
-          <label for="cognome">Cognome</label>
-          <input type="text" id="cognome" name="cognome" placeholder="Es. Bianchi" required>
-        </div>
-      </div>
-
-      <div class="campo">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="tuaemail@esempio.it" required>
-      </div>
-
-      <div class="campo">
-        <label for="tipo-sito">Tipo di sito</label>
-        <select id="tipo-sito" name="tipo_sito" required>
-          <option value="" disabled selected>Scegli un'opzione...</option>
-          <option value="Landing page">Landing page</option>
-          <option value="Sito vetrina">Sito vetrina</option>
-          <option value="E-commerce">E-commerce</option>
-        </select>
-      </div>
-
-      <div class="campo">
-        <label for="descrizione">Descrizione del progetto</label>
-        <textarea id="descrizione" name="descrizione" rows="4" placeholder="Raccontami brevemente la tua idea o le tue esigenze..." required></textarea>
-      </div>
-
-      <button type="submit">Invia richiesta</button>
-    </form>
-
-    <p class="mail-diretta">Oppure scrivimi direttamente a: <a href="mailto:webra.creation@gmail.com">webra.creation@gmail.com</a></p>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+    <p class="nota-footer">Hai un'idea o vuoi chiedermi informazioni? Scrivimi direttamente a:</p>
+    <p class="mail-diretta">
+      <a href="mailto:webra.creation@gmail.com">webra.creation@gmail.com</a>
+    </p>
+    </div>
+    <p class="nota"><a href="privacy.html">Privacy Policy</a></p>
   </footer>
 
   <dialog aria-label="Anteprima del sito">
